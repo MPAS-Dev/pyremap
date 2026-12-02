@@ -15,6 +15,10 @@ version of `pyremap`, and to update the conda-forge feedstock.
    - Make sure the version follows [semantic versioning](https://semver.org/).
      For release candidates, use versions like `2.1.0rc1`.
 
+   - Between releases, `main` carries the next minor version with a `.dev0`
+     suffix (e.g. `2.8.0.dev0`). For the release, drop the suffix, or set
+     the patch version instead for a bug-fix release (e.g. `2.7.1`).
+
 2. **Check and Update Dependencies**
 
    - Ensure that dependencies and their constraints are up-to-date and
@@ -158,3 +162,10 @@ version of `pyremap`, and to update the conda-forge feedstock.
    - Optionally announce the release on relevant communication channels
 
    - Update any documentation or release notes as needed
+
+9. **Start the Next Development Version**
+
+   - Open a PR that sets the version in `pyremap/version.py` and
+     `recipe/recipe.yaml` to the next minor version with a `.dev0` suffix
+     (e.g. `2.8.0.dev0` after `2.7.0`), so `main` is never mistaken for the
+     release.

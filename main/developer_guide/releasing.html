@@ -117,6 +117,9 @@ version of <code class="docutils literal notranslate"><span class="pre">pyremap<
 </li>
 <li><p>Make sure the version follows <a class="reference external" href="https://semver.org/">semantic versioning</a>.
 For release candidates, use versions like <code class="docutils literal notranslate"><span class="pre">2.1.0rc1</span></code>.</p></li>
+<li><p>Between releases, <code class="docutils literal notranslate"><span class="pre">main</span></code> carries the next minor version with a <code class="docutils literal notranslate"><span class="pre">.dev0</span></code>
+suffix (e.g. <code class="docutils literal notranslate"><span class="pre">2.8.0.dev0</span></code>). For the release, drop the suffix, or set
+the patch version instead for a bug-fix release (e.g. <code class="docutils literal notranslate"><span class="pre">2.7.1</span></code>).</p></li>
 </ul>
 </li>
 <li><p><strong>Check and Update Dependencies</strong></p>
@@ -281,6 +284,14 @@ branch of the feedstock).</p></li>
 </li>
 <li><p>Optionally announce the release on relevant communication channels</p></li>
 <li><p>Update any documentation or release notes as needed</p></li>
+</ul>
+</li>
+<li><p><strong>Start the Next Development Version</strong></p>
+<ul class="simple">
+<li><p>Open a PR that sets the version in <code class="docutils literal notranslate"><span class="pre">pyremap/version.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">recipe/recipe.yaml</span></code> to the next minor version with a <code class="docutils literal notranslate"><span class="pre">.dev0</span></code> suffix
+(e.g. <code class="docutils literal notranslate"><span class="pre">2.8.0.dev0</span></code> after <code class="docutils literal notranslate"><span class="pre">2.7.0</span></code>), so <code class="docutils literal notranslate"><span class="pre">main</span></code> is never mistaken for the
+release.</p></li>
 </ul>
 </li>
 </ol>
