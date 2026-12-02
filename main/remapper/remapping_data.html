@@ -121,10 +121,7 @@ destination cells where that weight is below the threshold are masked.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">map_filename</span></code>: The mapping file to use for remapping data.</p></li>
 </ul>
 <p>To reuse a mapping file made earlier, set <code class="docutils literal notranslate"><span class="pre">map_filename</span></code> and the source and
-destination grids, and skip <code class="docutils literal notranslate"><span class="pre">build_map()</span></code>.  <code class="docutils literal notranslate"><span class="pre">remap_numpy()</span></code> uses
-<code class="docutils literal notranslate"><span class="pre">src_descriptor</span></code> and <code class="docutils literal notranslate"><span class="pre">dst_descriptor</span></code>, which the <code class="docutils literal notranslate"><span class="pre">src_from_*()</span></code> and
-<code class="docutils literal notranslate"><span class="pre">dst_from_*()</span></code> methods only set up when <code class="docutils literal notranslate"><span class="pre">build_map()</span></code>, <code class="docutils literal notranslate"><span class="pre">prepare_map()</span></code> or
-<code class="docutils literal notranslate"><span class="pre">ncremap()</span></code> is called, so set these attributes directly in this case.</p>
+destination grids, and skip <code class="docutils literal notranslate"><span class="pre">build_map()</span></code>.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
