@@ -335,6 +335,31 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">clip_lat_corners</span><span class="p">(</span><span class="n">lat_corner</span><span class="p">,</span> <span class="n">units</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Clip latitude corners to the poles</span>
+
+<span class="sd">    Corners extrapolated from cell centers at the poles (as in many</span>
+<span class="sd">    reanalysis grids) would otherwise lie beyond the poles, folding the</span>
+<span class="sd">    polar cells over the pole.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    lat_corner : numpy.ndarray</span>
+<span class="sd">        Latitude of grid-cell corners</span>
+
+<span class="sd">    units : {'degrees', 'radians'}</span>
+<span class="sd">        The units of ``lat_corner``</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    lat_corner : numpy.ndarray</span>
+<span class="sd">        Latitude of grid-cell corners, no further than the poles</span>
+<span class="sd">    """</span>
+    <span class="n">pole</span> <span class="o">=</span> <span class="mf">90.0</span> <span class="k">if</span> <span class="n">units</span> <span class="o">==</span> <span class="s1">'degrees'</span> <span class="k">else</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">lat_corner</span><span class="p">,</span> <span class="o">-</span><span class="n">pole</span><span class="p">,</span> <span class="n">pole</span><span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">expand_scrip</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">expand_dist</span><span class="p">,</span> <span class="n">expand_factor</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Expand the vertices of cells outward from the center of the cell</span>

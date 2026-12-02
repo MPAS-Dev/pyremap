@@ -94,6 +94,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.descriptor.mesh_descriptor</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeshDescriptor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.descriptor.utility</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">add_history</span><span class="p">,</span>
+    <span class="n">clip_lat_corners</span><span class="p">,</span>
     <span class="n">expand_scrip</span><span class="p">,</span>
     <span class="n">get_corners_1d</span><span class="p">,</span>
     <span class="n">round_res</span><span class="p">,</span>
@@ -254,7 +255,9 @@
 
         <span class="c1"># use CF bounds if available, otherwise interp/extrap corners</span>
         <span class="n">descriptor</span><span class="o">.</span><span class="n">lon_corner</span> <span class="o">=</span> <span class="n">get_corners_1d</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">lon_var_name</span><span class="p">)</span>
-        <span class="n">descriptor</span><span class="o">.</span><span class="n">lat_corner</span> <span class="o">=</span> <span class="n">get_corners_1d</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">lat_var_name</span><span class="p">)</span>
+        <span class="n">descriptor</span><span class="o">.</span><span class="n">lat_corner</span> <span class="o">=</span> <span class="n">clip_lat_corners</span><span class="p">(</span>
+            <span class="n">get_corners_1d</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">lat_var_name</span><span class="p">),</span> <span class="n">descriptor</span><span class="o">.</span><span class="n">units</span>
+        <span class="p">)</span>
 
         <span class="n">descriptor</span><span class="o">.</span><span class="n">_set_coords</span><span class="p">(</span>
             <span class="n">lat_var_name</span><span class="p">,</span>

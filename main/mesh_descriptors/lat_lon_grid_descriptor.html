@@ -143,6 +143,8 @@ not in the file, has the wrong shape, or describes cells with gaps or overlaps
 between them, corners are instead interpolated between cell centers and
 extrapolated at the ends of the grid, and a warning is raised in all but the
 first of these cases.</p>
+<p>Latitude corners never go past the poles, so on a grid with cell centers at
+the poles, as in many reanalysis data sets, the polar cells end at the pole.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
