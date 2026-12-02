@@ -96,5 +96,5 @@ exclude = ["docs", "examples", "licenses", "recipe", "tests"]
 version = { attr = "pyremap.version.__version__" }
 
 [project.urls]
-Documentation = "https://mpas-dev.github.io/pyremap/stable/"
+Documentation = "https://mpas-dev.github.io/pyremap/"
 "Bug Tracker" = "https://github.com/MPAS-Dev/pyremap/issues"
