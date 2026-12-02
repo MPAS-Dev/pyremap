@@ -45,6 +45,10 @@ def _remap_numpy(remapper, ds, renormalization_threshold):
             if _check_drop(remapper, ds[var]):
                 drop.append(var)
         ds_remap = ds.drop_vars(drop)
+        has_remapped_vars = any(
+            all(dim in var.dims for dim in remapper.src_descriptor.dims)
+            for var in ds_remap.data_vars.values()
+        )
         ds_remap = ds_remap.map(
             _remap_data_array,
             keep_attrs=True,
@@ -53,6 +57,12 @@ def _remap_numpy(remapper, ds, renormalization_threshold):
                 renormalization_threshold,
             ),
         )
+        if has_remapped_vars:
+            # Dataset.map(keep_attrs=True) copies attributes from source
+            # coords with the same name, even after replacing their values.
+            for name, coord in remapper.dst_descriptor.coords.items():
+                if name in ds_remap.coords:
+                    ds_remap.coords[name].attrs = dict(coord.get('attrs', {}))
     else:
         raise TypeError('ds not an xarray Dataset or DataArray.')
 

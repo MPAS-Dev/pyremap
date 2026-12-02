@@ -65,3 +65,60 @@ def test_remap_numpy_source_dim_order(tmp_path, monkeypatch, dims):
     np.testing.assert_allclose(
         remapped.transpose(*expected.dims).values, expected.values
     )
+
+
+def test_remap_numpy_dataset_uses_destination_coordinate_attrs(
+    tmp_path, monkeypatch
+):
+    """A remapped Dataset and DataArray agree on destination coordinates."""
+    monkeypatch.chdir(tmp_path)
+    lat_corner = np.linspace(-90.0, 90.0, 7)
+    lon_corner = np.linspace(-180.0, 180.0, 9)
+    src = LatLonGridDescriptor.create(
+        lat_corner=lat_corner, lon_corner=lon_corner, units='degrees'
+    )
+    dst = LatLonGridDescriptor.create(
+        lat_corner=np.deg2rad(lat_corner),
+        lon_corner=np.deg2rad(lon_corner),
+        units='radians',
+    )
+    remapper = Remapper(
+        map_filename='map.nc',
+        method='bilinear',
+        src_descriptor=src,
+        dst_descriptor=dst,
+    )
+    remapper.build_map()
+    ds = xr.Dataset(
+        data_vars={
+            'f': (('lat', 'lon'), np.ones((6, 8)), {'long_name': 'field'}),
+            'lat_bnds': (
+                ('lat', 'bounds'),
+                np.stack((lat_corner[:-1], lat_corner[1:]), axis=-1),
+            ),
+        },
+        coords={
+            'lat': (
+                'lat',
+                src.coords['lat']['data'],
+                {'units': 'degrees_north', 'bounds': 'lat_bnds'},
+            ),
+            'lon': (
+                'lon',
+                src.coords['lon']['data'],
+                {'units': 'degrees_east'},
+            ),
+        },
+        attrs={'example': 'metadata is preserved'},
+    )
+    mapped = remapper.remap_numpy(ds)
+    mapped_field = remapper.remap_numpy(ds.f)
+    xr.testing.assert_identical(
+        mapped.coords['lat'], mapped_field.coords['lat']
+    )
+    xr.testing.assert_identical(
+        mapped.coords['lon'], mapped_field.coords['lon']
+    )
+    assert mapped.f.attrs == ds.f.attrs
+    assert mapped.attrs['example'] == ds.attrs['example']
+    assert 'lat_bnds' not in mapped
