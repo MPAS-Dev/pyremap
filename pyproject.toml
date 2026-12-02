@@ -37,15 +37,15 @@ docs = [
     "sphinx >=7.0.0",
     "sphinx_rtd_theme",
     "myst-parser",
-    "sphinx-multiversion",
 ]
 
 dev = [
     # linting and testing
-    "pip",
     "flynt",
     "mypy",
+    "pip",
     "pre-commit",
+    "pytest",
     "ruff",
 ]
 
@@ -90,11 +90,11 @@ requires = ["setuptools>=60"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-exclude = ["ci", "docs", "examples", "licenses", "tests"]
+exclude = ["docs", "examples", "licenses", "recipe", "tests"]
 
 [tool.setuptools.dynamic]
 version = { attr = "pyremap.version.__version__" }
 
 [project.urls]
-Documentation = "https://mpas-dev.github.io/pyremap/stable/"
+Documentation = "https://mpas-dev.github.io/pyremap/"
 "Bug Tracker" = "https://github.com/MPAS-Dev/pyremap/issues"

@@ -19,6 +19,11 @@ This document outlines the workflow for contributing to `pyremap`.
    ```bash
    cd pyremap
    ```
+3. Set up the development environment with [pixi](https://pixi.sh) (see the
+   [Developer Guide](index.md#development-environment)):
+   ```bash
+   pixi install
+   ```
 
 ## Step 3: Create a Feature Branch
 
@@ -37,6 +42,9 @@ This document outlines the workflow for contributing to `pyremap`.
    ```bash
    cd ../your-feature-name
    ```
+3. Run `pixi install` in the new worktree. Each worktree gets its own
+   environment, with `pyremap` installed in editable mode from that
+   worktree.
 
    > **Note:** This allows you to work on multiple branches simultaneously in separate directories.
 
@@ -45,6 +53,10 @@ This document outlines the workflow for contributing to `pyremap`.
 1. Implement your changes in the codebase.
 2. Write or update tests to cover your changes.
 3. Update documentation if necessary.
+4. Run the tests (see [Testing Instructions](testing_instructions.md)):
+   ```bash
+   pixi run pytest --pyargs tests
+   ```
 
 ## Step 6: Commit Your Changes
 

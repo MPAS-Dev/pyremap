@@ -1,0 +1,64 @@
+schema_version: 1
+
+context:
+  name: pyremap
+  version: "2.6.0"
+  python_min: "3.11"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - scipy
+    - netcdf4
+    - xarray >=0.10.0
+    - dask
+    - nco >=5.4.2
+    - esmf
+    - pyproj
+
+tests:
+  - python:
+      imports:
+        - pyremap
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - tests
+    requirements:
+      run:
+        - pytest
+        - python ${{ python_min }}.*
+    script:
+      - pytest --pyargs tests
+
+about:
+  license: BSD-3-Clause
+  license_file: LICENSE
+  summary: Python remapping tools for climate and earth system models.
+  homepage: https://github.com/MPAS-Dev/pyremap
+  repository: https://github.com/MPAS-Dev/pyremap
+  documentation: https://mpas-dev.github.io/pyremap/
+
+extra:
+  recipe-maintainers:
+    - xylar

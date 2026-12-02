@@ -84,7 +84,7 @@ ENV/
 
 # Rope project settings
 .ropeproject
- 
+
 .DS_Store
 
 # pycharm
@@ -93,3 +93,7 @@ ENV/
 
 # ESMF logs
 PET*.Log
+
+# pixi and rattler-build
+.pixi/
+rattler-build-output/

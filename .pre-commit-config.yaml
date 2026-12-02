@@ -1,4 +1,4 @@
-exclude: "docs|ci|.git|examples|licenses|conda/meta.yaml"
+exclude: "^(docs|examples|licenses)/"
 default_stages: [pre-commit]
 fail_fast: true
 
