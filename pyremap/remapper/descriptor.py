@@ -182,9 +182,9 @@ def _get_points_descriptor(info) -> 'MeshDescriptor':
     lon_var = info['lon']
     lat_var = info['lat']
     with xr.open_dataset(filename) as ds:
-        lon = ds[lon_var].value
+        lon = ds[lon_var].values
         lat = ds[lat_var].values
-        unit_attr = lon.attrs['units'].lower()
+        unit_attr = ds[lon_var].attrs['units'].lower()
         if 'deg' in unit_attr:
             units = 'degrees'
         elif 'rad' in unit_attr:
