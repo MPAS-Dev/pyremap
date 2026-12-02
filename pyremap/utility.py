@@ -26,10 +26,12 @@ def write_netcdf(
         The library to use for NetCDF output.  The default is the same as
         in :py:meth:`xarray.Dataset.to_netcdf` and depends on ``format``.
 
+    logger : logging.Logger, optional
+        A logger for output from converting the file format
+
     fillvalues : dict, optional
         A dictionary of fill values for different NetCDF types.  Default is
-        ``mpas_tools.io.default_fills``, which can be modified but which
-        defaults to ``netCDF4.default_fillvals``
+        ``netCDF4.default_fillvals``
     """  # noqa: E501
 
     if fillvalues is None:

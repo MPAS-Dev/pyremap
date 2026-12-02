@@ -48,10 +48,10 @@ class Remapper:
         The NetCDF file format to use for scrip files.  The default is
         ``NETCDF3_64BIT_DATA`` for compatibility with MOAB.
 
-    src_descriptor: pyremap.descriptor.MeshDescriptor
+    src_descriptor : pyremap.descriptor.MeshDescriptor
         The source mesh descriptor
 
-    dst_descriptor: pyremap.descriptor.MeshDescriptor
+    dst_descriptor : pyremap.descriptor.MeshDescriptor
         The destination mesh descriptor
 
     map_tool : {'esmf', 'moab'}
@@ -59,11 +59,11 @@ class Remapper:
         ``esmf``.
 
     esmf_path : str or None
-        The path to the ESMF installation.  If None, ``ESMF_RegridWeigthGen``
+        The path to the ESMF installation.  If None, ``ESMF_RegridWeightGen``
         must be in the PATH.
 
     moab_path : str or None
-        The path to the MOAB installation.  If None, ``mptempest`` and other
+        The path to the MOAB installation.  If None, ``mbtempest`` and other
         MOAB tools must be in the PATH.
 
     parallel_exec : {'mpirun', 'srun'}
@@ -87,20 +87,21 @@ class Remapper:
 
         Parameters
         ----------
-        ntasks : int
+        ntasks : int, optional
             the target number of MPI tasks to use
 
         map_filename : str, optional
-            The name of the output mapping file,
-            ``map_{source_type}_{dest_type}_{method}.nc`` by default
+            The name of the output mapping file.  By default, it is
+            ``map_{src_mesh_name}_to_{dst_mesh_name}_{tool}{method}.nc``, e.g.
+            ``map_oQU240_to_0.5x0.5degree_esmfbilin.nc``
 
         method : {'bilinear', 'neareststod', 'conserve'}, optional
             The method of interpolation used
 
-        src_descriptor: pyremap.descriptor.MeshDescriptor, optional
+        src_descriptor : pyremap.descriptor.MeshDescriptor, optional
             The source mesh descriptor
 
-        dst_descriptor: pyremap.descriptor.MeshDescriptor, optional
+        dst_descriptor : pyremap.descriptor.MeshDescriptor, optional
             The destination mesh descriptor
 
         map_tool : {'esmf', 'moab'}, optional
@@ -112,9 +113,9 @@ class Remapper:
             additional flags.  The default is ``mpirun``.
 
         use_tmp : bool, optional
-            If True, use a temporary directory for the SCRIP files.  The
-            default is False, which means the SCRIP files will be created in
-            the current working directory.
+            If True (the default), use a temporary directory for the SCRIP
+            files.  If False, the SCRIP files will be created in the current
+            working directory.
         """  # noqa: E501
         self.ntasks = ntasks
         self.src_grid_info = dict()
@@ -224,8 +225,8 @@ class Remapper:
 
     def dst_global_lon_lat(self, dlon, dlat, lon_min=-180.0, mesh_name=None):
         """
-        Set the destination grid from a file with a longitude-latitude grid.
-        The latitude and longitude variables can be 1D or 2D.
+        Set the destination grid to a global longitude-latitude grid with the
+        given resolution.
 
         Parameters
         ----------
@@ -357,7 +358,7 @@ class Remapper:
         Parameters
         ----------
         filename : str
-            A file containing the latitude-longitude grid
+            A file containing the longitude and latitude of the points
 
         mesh_name : str
             The name of the point collection
@@ -427,7 +428,8 @@ class Remapper:
         Parameters
         ----------
         logger : logging.Logger, optional
-            A logger to which ncclimo output should be redirected
+            A logger to which output from the mapping tool should be
+            redirected
         """
         _build_map(self, logger=logger)
 
@@ -470,10 +472,8 @@ class Remapper:
         parallel_exec=None,
     ):
         """
-        Given a source file defining either an MPAS mesh or a lat-lon grid and
-        a destination file or set of arrays defining a lat-lon grid, constructs
-        a mapping file used for interpolation between the source and
-        destination grids.
+        Remap a file with data on the source grid to the destination grid
+        using the ``ncremap`` tool from NCO and the mapping file.
 
         Parameters
         ----------
@@ -496,7 +496,7 @@ class Remapper:
             A threshold to use to renormalize the data
 
         logger : logging.Logger, optional
-            A logger to which ncclimo output should be redirected
+            A logger to which ncremap output should be redirected
 
         replace_mpas_fill : bool, optional
             For MPAS meshes, whether add a ``_FillValue`` attribute (missing
@@ -514,9 +514,8 @@ class Remapper:
         OSError
             If ``ncremap`` is not in the system path.
 
-        ValueError
-            If ``mapping_file_name`` is ``None`` (meaning no remapping is
-            needed).
+        TypeError
+            If the source grid is a point collection.
         """
         _setup_remapper(self)
 
@@ -540,11 +539,12 @@ class Remapper:
         Parameters
         ----------
         ds : xarray.Dataset or xarray.DataArray
-            The dimention(s) along ``self.sourceDimNames`` must match
-            ``self.src_grid_dims`` read from the mapping file.
+            The data to remap.  The dimension(s) in
+            ``self.src_descriptor.dims`` must have the sizes of the source
+            grid in the mapping file.
 
         renormalization_threshold : float, optional
-            The minimum weight of a denstination cell after remapping, below
+            The minimum weight of a destination cell after remapping, below
             which it is masked out, or ``None`` for no renormalization and
             masking.
 

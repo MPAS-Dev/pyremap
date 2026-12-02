@@ -37,9 +37,9 @@ class MeshDescriptor:
     format : {'NETCDF4', 'NETCDF4_CLASSIC', 'NETCDF3_64BIT', 'NETCDF3_CLASSIC', 'NETCDF3_64BIT_DATA'}
         The NetCDF file format to use.  Default is ``'NETCDF4'``
 
-    engine : {'netcdf4', 'scipy', 'h5netcdf'}
-        The library to use for xarray NetCDF output.  The default is
-        ``'netcdf4'``
+    engine : {'netcdf4', 'scipy', 'h5netcdf'} or None
+        The library to use for xarray NetCDF output.  The default is ``None``,
+        meaning xarray chooses the library
 
     logger : logging.Logger or None
         A logger for command-line output.  If None, the logger will be set to
@@ -50,6 +50,8 @@ class MeshDescriptor:
         """
         Construct a mesh descriptor
 
+        Parameters
+        ----------
         mesh_name : str or None, optional
             The name of the mesh or grid, used to give mapping files unique
             names.  If not provided here, it should be defined elsewhere by
