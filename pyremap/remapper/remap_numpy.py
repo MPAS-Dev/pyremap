@@ -168,18 +168,20 @@ def _remap_data_array(da, remapper, renormalization_threshold):
             'be remapped and should have been dropped.'
         )
 
-    # make a list of dims and remap_axes
+    # make a list of dims
     dims = []
-    remap_axes = []
     dst_dims_added = False
-    for index, dim in enumerate(da.dims):
+    for dim in da.dims:
         if dim in src_dims:
-            remap_axes.append(index)
             if not dst_dims_added:
                 dims.extend(dst_dims)
                 dst_dims_added = True
         else:
             dims.append(dim)
+
+    # the axes to remap must be in the order of the source dims (the order
+    # used to flatten them in the mapping file), not the order in da
+    remap_axes = [da.dims.index(dim) for dim in src_dims]
 
     # make a dict of coords
     coord_dict = {}
