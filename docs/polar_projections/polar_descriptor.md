@@ -15,7 +15,9 @@ something like `6000.0x5000.0km_10.0km_Arctic_stereo`, or
 `6000.0x5000.0km_10.0km_stereo` for a `pyproj.Proj`.
 
 `get_polar_descriptor_from_file(filename, projection)` instead reads the `x`
-and `y` coordinates (in meters) of the grid from a file.
+and `y` coordinates (in meters) of the grid from a file.  Its mesh name is
+something like `6000x5000km_10km_arctic_stereo`, or `6000x5000km_10km_stereo`
+for a `pyproj.Proj`.
 
 ```python
 from pyremap import get_polar_descriptor

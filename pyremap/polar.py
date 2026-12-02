@@ -78,11 +78,16 @@ def get_polar_descriptor_from_file(filename, projection='antarctic'):
     ds_in = xarray.open_dataset(filename)
     x = ds_in.x.values
     y = ds_in.y.values
-    dx = int((x[1] - x[0]) / 1000.0)
+    # don't truncate the resolution, which may be finer than 1 km
+    dx = (x[1] - x[0]) / 1000.0
     lx = int((x[-1] - x[0]) / 1000.0)
     ly = int((y[-1] - y[0]) / 1000.0)
 
-    mesh_name = f'{lx}x{ly}km_{dx}km_antarctic_stereo'
+    if isinstance(projection, str):
+        mesh_name = f'{lx}x{ly}km_{dx:g}km_{projection}_stereo'
+    else:
+        # a custom projection, so there is no name to include
+        mesh_name = f'{lx}x{ly}km_{dx:g}km_stereo'
 
     projection = _get_projection(projection)
 
