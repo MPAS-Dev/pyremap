@@ -59,7 +59,7 @@ jobs:
     timeout-minutes: 20
     defaults:
       run:
-        shell: bash -l {0}
+        shell: bash -el {0}
     strategy:
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
@@ -85,11 +85,10 @@ jobs:
                 - conda-forge
           create-args: >-
             python=${{ matrix.python-version }}
+            --file dev-spec.txt
 
       - name: Install pyremap
         run: |
-          conda install -y --file dev-spec.txt \
-            python=${{ matrix.python-version }}
           python -m pip install -vv --no-deps --no-build-isolation .
 
       - name: Run Tests
