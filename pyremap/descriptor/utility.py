@@ -97,7 +97,11 @@ def get_corners_2d(ds, lat_var_name, lon_var_name):
             stacklevel=2,
         )
 
-    return interp_extrap_corners_2d(lat), interp_extrap_corners_2d(lon)
+    lon_period = _get_lon_period(ds[lon_var_name])
+    return (
+        interp_extrap_corners_2d(lat),
+        interp_extrap_corners_2d(lon, period=lon_period),
+    )
 
 
 def _get_cf_bounds(ds, var_name, shape):
@@ -217,6 +221,22 @@ def _vertices_are_shared(bounds, candidate, tol):
     )
 
 
+def _get_lon_period(lon):
+    """The period of a longitude variable: 2 pi in radians, else 360"""
+    units = lon.attrs.get('units', '')
+    return 2.0 * np.pi if 'rad' in units else 360.0
+
+
+def _nearest_periodic(field, ref, period):
+    """
+    Shift ``field`` by whole periods to be within half a period of ``ref``,
+    or return it unchanged if ``period`` is ``None``
+    """
+    if period is None:
+        return field
+    return field - period * np.round((field - ref) / period)
+
+
 def interp_extrap_corner(in_field):
     """Interpolate/extrapolate a 1D field from grid centers to grid corners"""
 
@@ -228,20 +248,47 @@ def interp_extrap_corner(in_field):
     return out_field
 
 
-def interp_extrap_corners_2d(in_field):
-    """Interpolate/extrapolate a 1D field from grid centers to grid corners"""
+def interp_extrap_corners_2d(in_field, period=None):
+    """
+    Interpolate/extrapolate a 2D field from grid centers to grid corners
 
+    Parameters
+    ----------
+    in_field : numpy.ndarray
+        A 2D field at grid-cell centers
+
+    period : float, optional
+        The period of a periodic field such as longitude (360 degrees or
+        2 pi radians).  If given, neighboring values are interpolated the
+        short way around, so a field that jumps by a period between
+        neighbors (e.g. from 179 to -179 degrees longitude) is interpolated
+        across the jump rather than through the rest of the circle.
+
+    Returns
+    -------
+    out_field : numpy.ndarray
+        The field at grid-cell corners, with one more element than
+        ``in_field`` along each dimension
+    """
+
+    # shift values on the right by a period, if needed, to be within half a
+    # period of their neighbors on the left
+    left = in_field[:, 0:-1]
+    right = _nearest_periodic(in_field[:, 1:], left, period)
     temp = np.zeros((in_field.shape[0], in_field.shape[1] + 1))
-    temp[:, 1:-1] = 0.5 * (in_field[:, 0:-1] + in_field[:, 1:])
+    temp[:, 1:-1] = 0.5 * (left + right)
     # extrapolate the ends
-    temp[:, 0] = 1.5 * in_field[:, 0] - 0.5 * in_field[:, 1]
-    temp[:, -1] = 1.5 * in_field[:, -1] - 0.5 * in_field[:, -2]
+    temp[:, 0] = 1.5 * left[:, 0] - 0.5 * right[:, 0]
+    temp[:, -1] = 1.5 * right[:, -1] - 0.5 * left[:, -1]
 
+    # likewise for values above their neighbors below
+    lower = temp[0:-1, :]
+    upper = _nearest_periodic(temp[1:, :], lower, period)
     out_field = np.zeros((in_field.shape[0] + 1, in_field.shape[1] + 1))
-    out_field[1:-1, :] = 0.5 * (temp[0:-1, :] + temp[1:, :])
+    out_field[1:-1, :] = 0.5 * (lower + upper)
     # extrapolate the ends
-    out_field[0, :] = 1.5 * temp[0, :] - 0.5 * temp[1, :]
-    out_field[-1, :] = 1.5 * temp[-1, :] - 0.5 * temp[-2, :]
+    out_field[0, :] = 1.5 * lower[0, :] - 0.5 * upper[0, :]
+    out_field[-1, :] = 1.5 * upper[-1, :] - 0.5 * lower[-1, :]
 
     return out_field
 

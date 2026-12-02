@@ -36,7 +36,9 @@ traversed in, so pyremap works this out from the bounds themselves.  Both
 latitude and longitude must have bounds, and neighboring cells must share
 vertices, since the grid is described by 2D arrays of corners.  Otherwise,
 corners are interpolated and extrapolated from cell centers and a warning is
-raised.
+raised.  Interpolation follows longitude across a jump of a full circle
+between neighboring cells (e.g. from 179 to -179 degrees), as on many
+curvilinear ocean grids.
 
 As for 1D grids, latitude corners never go past the poles.
 
