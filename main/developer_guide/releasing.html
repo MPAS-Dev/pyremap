@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../polar_projections/index.html">Polar Projections</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#development-environment">Development Environment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#coding-standards">Coding Standards</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#testing">Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#contribution-guidelines">Contribution Guidelines</a></li>
@@ -105,13 +106,13 @@
 version of <code class="docutils literal notranslate"><span class="pre">pyremap</span></code>, and to update the conda-forge feedstock.</p>
 <section id="version-bump-and-dependency-updates">
 <h2>Version Bump and Dependency Updates<a class="headerlink" href="#version-bump-and-dependency-updates" title="Link to this heading"></a></h2>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p><strong>Update the Version Number</strong></p>
 <ul class="simple">
 <li><p>Manually update the version number in the following files:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">pyremap/version.py</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">ci/recipe/meta.yaml</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">recipe/recipe.yaml</span></code> (<code class="docutils literal notranslate"><span class="pre">version</span></code> under <code class="docutils literal notranslate"><span class="pre">context</span></code>)</p></li>
 </ul>
 </li>
 <li><p>Make sure the version follows <a class="reference external" href="https://semver.org/">semantic versioning</a>.
@@ -119,14 +120,24 @@ For release candidates, use versions like <code class="docutils literal notransl
 </ul>
 </li>
 <li><p><strong>Check and Update Dependencies</strong></p>
-<ul class="simple">
+<ul>
 <li><p>Ensure that dependencies and their constraints are up-to-date and
 consistent in:</p>
-<ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">ci/recipe/meta.yaml</span></code> (for the conda-forge release)</p></li>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">recipe/recipe.yaml</span></code> (mirrors the conda-forge feedstock recipe)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> (for PyPI; used for sanity checks)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dev-spec.txt</span></code> (development dependencies; should be a superset)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code> (development environment; should be a superset)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dev-spec.txt</span></code> (same dependencies as <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code>, for conda users)</p></li>
 </ul>
+</li>
+<li><p>If you changed <code class="docutils literal notranslate"><span class="pre">pixi.toml</span></code> or the dependencies in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>, run
+<code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">lock</span></code> and commit the updated <code class="docutils literal notranslate"><span class="pre">pixi.lock</span></code>. CI installs with
+<code class="docutils literal notranslate"><span class="pre">--locked</span></code> and fails if the lock file is out of date.</p></li>
+<li><p>Check that the package builds and its tests pass:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>package<span class="w"> </span>rattler-build<span class="w"> </span>build<span class="w"> </span>-r<span class="w"> </span>recipe/<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output-dir<span class="w"> </span>rattler-build-output
+</pre></div>
+</div>
 </li>
 <li><p>Use the GitHub “Compare” feature to check for dependency changes between
 releases:
@@ -192,11 +203,14 @@ branch of the feedstock.</p></li>
 </pre></div>
 </div>
 </li>
-<li><p>In the <code class="docutils literal notranslate"><span class="pre">meta.yaml</span></code> of the feedstock recipe:</p>
+<li><p>In the feedstock’s <code class="docutils literal notranslate"><span class="pre">recipe/recipe.yaml</span></code>:</p>
 <ul class="simple">
-<li><p>Set <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">set</span> <span class="pre">version</span> <span class="pre">=</span> <span class="pre">&quot;&lt;version&gt;&quot;</span> <span class="pre">%}</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">version</span></code> under <code class="docutils literal notranslate"><span class="pre">context</span></code></p></li>
 <li><p>Set the new <code class="docutils literal notranslate"><span class="pre">sha256</span></code> value</p></li>
-<li><p>Update dependencies if needed</p></li>
+<li><p>Bring requirements and tests in line with <code class="docutils literal notranslate"><span class="pre">recipe/recipe.yaml</span></code> in
+this repository. The two recipes should differ only in <code class="docutils literal notranslate"><span class="pre">source</span></code> and
+in <code class="docutils literal notranslate"><span class="pre">python_min</span></code>, which the feedstock takes from conda-forge’s global
+pinning.</p></li>
 </ul>
 </li>
 <li><p>Commit, push to a new branch, and open a PR <strong>against the <code class="docutils literal notranslate"><span class="pre">dev</span></code> branch</strong>
@@ -236,7 +250,8 @@ https://github.com/conda-forge/pyremap-feedstock</p></li>
 <li><p>This may take several hours to a day.</p></li>
 <li><p>Review the PR:</p>
 <ul>
-<li><p>Confirm the version bump and dependency changes</p></li>
+<li><p>Confirm the version bump, and that requirements and tests match
+<code class="docutils literal notranslate"><span class="pre">recipe/recipe.yaml</span></code> in this repository</p></li>
 <li><p>Merge once CI checks pass</p></li>
 </ul>
 </li>

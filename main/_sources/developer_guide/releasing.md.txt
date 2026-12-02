@@ -10,7 +10,7 @@ version of `pyremap`, and to update the conda-forge feedstock.
    - Manually update the version number in the following files:
 
      - `pyremap/version.py`
-     - `ci/recipe/meta.yaml`
+     - `recipe/recipe.yaml` (`version` under `context`)
 
    - Make sure the version follows [semantic versioning](https://semver.org/).
      For release candidates, use versions like `2.1.0rc1`.
@@ -20,9 +20,21 @@ version of `pyremap`, and to update the conda-forge feedstock.
    - Ensure that dependencies and their constraints are up-to-date and
      consistent in:
 
-     - `ci/recipe/meta.yaml` (for the conda-forge release)
+     - `recipe/recipe.yaml` (mirrors the conda-forge feedstock recipe)
      - `pyproject.toml` (for PyPI; used for sanity checks)
-     - `dev-spec.txt` (development dependencies; should be a superset)
+     - `pixi.toml` (development environment; should be a superset)
+     - `dev-spec.txt` (same dependencies as `pixi.toml`, for conda users)
+
+   - If you changed `pixi.toml` or the dependencies in `pyproject.toml`, run
+     `pixi lock` and commit the updated `pixi.lock`. CI installs with
+     `--locked` and fails if the lock file is out of date.
+
+   - Check that the package builds and its tests pass:
+
+     ```bash
+     pixi run -e package rattler-build build -r recipe/ -c conda-forge \
+         --output-dir rattler-build-output
+     ```
 
    - Use the GitHub "Compare" feature to check for dependency changes between
      releases:
@@ -82,10 +94,13 @@ version of `pyremap`, and to update the conda-forge feedstock.
      shasum -a 256 <version>.tar.gz
      ```
 
-   - In the `meta.yaml` of the feedstock recipe:
-     - Set `{% set version = "<version>" %}`
+   - In the feedstock's `recipe/recipe.yaml`:
+     - Set `version` under `context`
      - Set the new `sha256` value
-     - Update dependencies if needed
+     - Bring requirements and tests in line with `recipe/recipe.yaml` in
+       this repository. The two recipes should differ only in `source` and
+       in `python_min`, which the feedstock takes from conda-forge's global
+       pinning.
 
    - Commit, push to a new branch, and open a PR **against the `dev` branch**
      of the feedstock:
@@ -116,7 +131,8 @@ version of `pyremap`, and to update the conda-forge feedstock.
    - This may take several hours to a day.
 
    - Review the PR:
-     - Confirm the version bump and dependency changes
+     - Confirm the version bump, and that requirements and tests match
+       `recipe/recipe.yaml` in this repository
      - Merge once CI checks pass
 
    **Note:** If you are impatient, you can accelerate this process by creating

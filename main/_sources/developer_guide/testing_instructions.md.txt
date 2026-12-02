@@ -6,34 +6,47 @@ This document provides detailed instructions for testing `pyremap`.
 
 ## Running Tests
 
-1. Ensure all dependencies are installed. You can use `conda` to install any missing dependencies:
+1. Set up the development environment (once per clone or worktree), which
+   installs `pyremap` in editable mode with all its dependencies:
    ```bash
-   conda install --file dev-spec.txt
+   pixi install
    ```
 
-2. Install pyremap in edit mode:
+2. Run the test suite using `pytest`:
    ```bash
-   python -m pip install --no-deps --no-build-isolation -e .
+   pixi run pytest --pyargs tests
    ```
 
-3. Run the test suite using `pytest`:
+3. To run a specific test file, provide the file path:
    ```bash
-   pytest --pyargs tests
+   pixi run pytest tests/test_interpolate.py
    ```
 
-4. To run a specific test file, provide the file path:
+4. For more verbose output, use the `-v` flag:
    ```bash
-   pytest path/to/test_file.py
+   pixi run pytest -v --pyargs tests
    ```
 
-5. For more verbose output, use the `-v` flag:
+5. To test with a different Python version, choose its environment. CI runs
+   the tests in `py311`, `py312`, `py313` and `py314`:
    ```bash
-   pytest -v --pyargs tests
+   pixi run -e py311 pytest --pyargs tests
    ```
+
+Inside `pixi shell`, you can drop the `pixi run` prefix.
+
+## Testing the Conda Package
+
+The conda recipe in `recipe/recipe.yaml` runs the test suite against the
+built package. To build it and run those tests, as CI does:
+```bash
+pixi run -e package rattler-build build -r recipe/ -c conda-forge \
+    --output-dir rattler-build-output
+```
 
 ## Writing Tests
 
-- Place all test files in the `pyremap/tests/` directory.
+- Place all test files in the `tests/` directory.
 - Use descriptive names for test functions and files.
 - Follow the `pytest` conventions for writing tests.
 
@@ -41,7 +54,7 @@ This document provides detailed instructions for testing `pyremap`.
 
 - Use the `--pdb` flag to drop into the Python debugger on test failure:
   ```bash
-  pytest --pdb --pyargs tests
+  pixi run pytest --pdb --pyargs tests
   ```
 
 - Review the stack trace provided by `pytest` to identify the source of the failure.

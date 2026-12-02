@@ -51,6 +51,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../polar_projections/index.html">Polar Projections</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/index.html">Examples</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Developer Guide</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="index.html#development-environment">Development Environment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#coding-standards">Coding Standards</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#testing">Testing</a></li>
 <li class="toctree-l2"><a class="reference internal" href="index.html#contribution-guidelines">Contribution Guidelines</a></li>
@@ -126,6 +127,12 @@
 </pre></div>
 </div>
 </li>
+<li><p>Set up the development environment with <a class="reference external" href="https://pixi.sh">pixi</a> (see the
+<a class="reference internal" href="index.html#development-environment"><span class="std std-ref">Developer Guide</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>install
+</pre></div>
+</div>
+</li>
 </ol>
 </section>
 <section id="step-3-create-a-feature-branch">
@@ -150,6 +157,10 @@
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>../your-feature-name
 </pre></div>
 </div>
+</li>
+<li><p>Run <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">install</span></code> in the new worktree. Each worktree gets its own
+environment, with <code class="docutils literal notranslate"><span class="pre">pyremap</span></code> installed in editable mode from that
+worktree.</p>
 <blockquote>
 <div><p><strong>Note:</strong> This allows you to work on multiple branches simultaneously in separate directories.</p>
 </div></blockquote>
@@ -158,10 +169,15 @@
 </section>
 <section id="step-5-make-changes">
 <h2>Step 5: Make Changes<a class="headerlink" href="#step-5-make-changes" title="Link to this heading"></a></h2>
-<ol class="arabic simple">
+<ol class="arabic">
 <li><p>Implement your changes in the codebase.</p></li>
 <li><p>Write or update tests to cover your changes.</p></li>
 <li><p>Update documentation if necessary.</p></li>
+<li><p>Run the tests (see <a class="reference internal" href="testing_instructions.html"><span class="std std-doc">Testing Instructions</span></a>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>--pyargs<span class="w"> </span>tests
+</pre></div>
+</div>
+</li>
 </ol>
 </section>
 <section id="step-6-commit-your-changes">
