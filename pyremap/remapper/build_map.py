@@ -1,6 +1,7 @@
 import os
 from tempfile import TemporaryDirectory
 
+from pyremap.remapper.finalize_map import _finalize_map
 from pyremap.remapper.setup import _setup_remapper
 from pyremap.utility import check_call
 
@@ -23,6 +24,8 @@ def _build_map(remapper, logger=None):
     else:
         args = _write_files_and_get_args(remapper, '', logger)
         _run_map_tool(remapper, args, logger)
+
+    _finalize_map(remapper)
 
 
 def _prepare_map(remapper, logger=None):
