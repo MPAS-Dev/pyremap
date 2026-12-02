@@ -97,10 +97,13 @@ stereographic projection.</p>
 <h2>Usage in pyremap<a class="headerlink" href="#usage-in-pyremap" title="Link to this heading"></a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">get_polar_descriptor(lx,</span> <span class="pre">ly,</span> <span class="pre">dx,</span> <span class="pre">dy,</span> <span class="pre">projection)</span></code> creates a grid with size
 <code class="docutils literal notranslate"><span class="pre">lx</span></code> by <code class="docutils literal notranslate"><span class="pre">ly</span></code> and resolution <code class="docutils literal notranslate"><span class="pre">dx</span></code> by <code class="docutils literal notranslate"><span class="pre">dy</span></code> (all in km), where <code class="docutils literal notranslate"><span class="pre">projection</span></code> is
-<code class="docutils literal notranslate"><span class="pre">'arctic'</span></code> or <code class="docutils literal notranslate"><span class="pre">'antarctic'</span></code> (the default).  The mesh name is something like
-<code class="docutils literal notranslate"><span class="pre">6000.0x5000.0km_10.0km_Arctic_stereo</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">'arctic'</span></code>, <code class="docutils literal notranslate"><span class="pre">'antarctic'</span></code> (the default) or a <code class="docutils literal notranslate"><span class="pre">pyproj.Proj</span></code>.  The mesh name is
+something like <code class="docutils literal notranslate"><span class="pre">6000.0x5000.0km_10.0km_Arctic_stereo</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">6000.0x5000.0km_10.0km_stereo</span></code> for a <code class="docutils literal notranslate"><span class="pre">pyproj.Proj</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">get_polar_descriptor_from_file(filename,</span> <span class="pre">projection)</span></code> instead reads the <code class="docutils literal notranslate"><span class="pre">x</span></code>
-and <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinates (in meters) of the grid from a file.</p>
+and <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinates (in meters) of the grid from a file.  Its mesh name is
+something like <code class="docutils literal notranslate"><span class="pre">6000x5000km_10km_arctic_stereo</span></code>, or <code class="docutils literal notranslate"><span class="pre">6000x5000km_10km_stereo</span></code>
+for a <code class="docutils literal notranslate"><span class="pre">pyproj.Proj</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_polar_descriptor</span>
 
 <span class="c1"># Example: Create a polar descriptor for the Arctic</span>
