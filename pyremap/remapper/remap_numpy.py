@@ -85,9 +85,14 @@ def _load_mapping(remapper):
     dst_descriptor = remapper.dst_descriptor
     map_filename = remapper.map_filename
 
-    ds_map = xr.open_dataset(map_filename)
-    n_a = ds_map.sizes['n_a']
-    n_b = ds_map.sizes['n_b']
+    # read what remapping needs into memory and close the file, so the
+    # mapping file is not held open and can be rebuilt
+    with xr.open_dataset(map_filename) as ds_file:
+        n_a = ds_file.sizes['n_a']
+        n_b = ds_file.sizes['n_b']
+        ds_map = ds_file[
+            ['S', 'row', 'col', 'frac_b', 'src_grid_dims', 'dst_grid_dims']
+        ].load()
 
     n_source_dims = len(src_descriptor.dims)
     src_grid_rank = ds_map.sizes['src_grid_rank']
