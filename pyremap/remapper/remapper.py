@@ -556,4 +556,6 @@ class Remapper:
             dimension(s) given by ``self.src_descriptor.dims`` have been
             replaced by ``self.dst_descriptor.dims``.
         """
+        _setup_remapper(self)
+
         return _remap_numpy(self, ds, renormalization_threshold)

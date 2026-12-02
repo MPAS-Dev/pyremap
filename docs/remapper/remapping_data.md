@@ -26,10 +26,7 @@ destination cells where that weight is below the threshold are masked.
 - `map_filename`: The mapping file to use for remapping data.
 
 To reuse a mapping file made earlier, set `map_filename` and the source and
-destination grids, and skip `build_map()`.  `remap_numpy()` uses
-`src_descriptor` and `dst_descriptor`, which the `src_from_*()` and
-`dst_from_*()` methods only set up when `build_map()`, `prepare_map()` or
-`ncremap()` is called, so set these attributes directly in this case.
+destination grids, and skip `build_map()`.
 
 ## Example
 ```python
