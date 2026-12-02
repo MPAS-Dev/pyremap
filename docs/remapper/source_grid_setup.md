@@ -18,7 +18,7 @@ The source grid defines the spatial representation of the data to be remapped. I
   (`proj_attr`).
 
 These methods record which grid to use.  The source descriptor is created when
-`build_map()`, `prepare_map()` or `ncremap()` is called.
+`build_map()`, `prepare_map()`, `ncremap()` or `remap_numpy()` is called.
 
 ## Example
 ```python

@@ -17,8 +17,8 @@ The destination grid defines the spatial representation of the output data after
 - `dst_from_proj`: Read a projection grid from a file.
 
 As for the source grid, these methods record which grid to use and the
-destination descriptor is created when `build_map()`, `prepare_map()` or
-`ncremap()` is called.
+destination descriptor is created when `build_map()`, `prepare_map()`,
+`ncremap()` or `remap_numpy()` is called.
 
 ## Example
 ```python
