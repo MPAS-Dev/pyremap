@@ -175,4 +175,5 @@ jobs:
         name: Build Sphinx Docs
         run: |
           cd docs
-          make versioned-html DOCS_VERSION=test
+          make versioned-html DOCS_VERSION=test \
+            SPHINXOPTS="-W --keep-going"
