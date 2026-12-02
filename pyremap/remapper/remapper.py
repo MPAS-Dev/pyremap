@@ -1,4 +1,5 @@
 from pyremap.remapper.build_map import _build_map, _prepare_map
+from pyremap.remapper.finalize_map import _finalize_map
 from pyremap.remapper.ncremap import _ncremap
 from pyremap.remapper.remap_numpy import _remap_numpy
 from pyremap.remapper.setup import _setup_remapper
@@ -447,6 +448,9 @@ class Remapper:
         ``use_tmp`` must be False, because the mapping tool reads the files
         after this method returns.
 
+        Call :py:meth:`finalize_map()` once the command has made the mapping
+        file.
+
         Parameters
         ----------
         logger : logging.Logger, optional
@@ -459,6 +463,20 @@ class Remapper:
             The mapping tool and its command-line arguments
         """
         return _prepare_map(self, logger=logger)
+
+    def finalize_map(self):
+        """
+        Finish a mapping file made by the command from
+        :py:meth:`prepare_map()`.  :py:meth:`build_map()` calls this itself.
+
+        With ``expand_dist`` or ``expand_factor``, the mapping tool sees
+        expanded destination cells, and grids of rank 2 (lat-lon and
+        projection grids) as unstructured.  This puts the shape, corners
+        and (for conservative maps) cell areas of the true destination grid
+        in the mapping file, so only the weights reflect the expansion.
+        Without expansion, it does nothing.
+        """
+        _finalize_map(self)
 
     def ncremap(
         self,

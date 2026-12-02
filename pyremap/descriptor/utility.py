@@ -14,6 +14,7 @@ import warnings
 
 import numpy as np
 import pyproj.enums
+import xarray as xr
 from pyproj import Transformer
 
 
@@ -322,6 +323,9 @@ def expand_scrip(ds, expand_dist, expand_factor):
     """
     Expand the vertices of cells outward from the center of the cell
 
+    A grid of rank 2 is written as unstructured (rank 1), since expanded
+    neighboring cells no longer share corners.
+
     Parameters
     ----------
     ds : xarray.Dataset
@@ -393,6 +397,16 @@ def expand_scrip(ds, expand_dist, expand_factor):
     attrs = ds.grid_corner_lon.attrs
     ds['grid_corner_lon'] = (('grid_size', 'grid_corners'), grid_corner_lon)
     ds.grid_corner_lon.attrs = attrs
+
+    if ds.sizes.get('grid_rank', 1) > 1:
+        # mapping tools read a grid of rank 2 as logically rectangular, with
+        # neighboring cells sharing corners, which expanded cells no longer
+        # do, so describe it as unstructured.  Remapper.finalize_map() puts
+        # the shape of the grid back in the mapping file.
+        del ds['grid_dims']
+        ds['grid_dims'] = xr.DataArray(
+            [grid_size], dims=('grid_rank',)
+        ).astype('int32')
 
 
 def unwrap_corners(in_field):
