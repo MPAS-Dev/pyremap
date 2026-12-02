@@ -1,0 +1,6 @@
+﻿pyremap.descriptor.MeshDescriptor.mesh\_name\_from\_attr
+========================================================
+
+.. currentmodule:: pyremap.descriptor
+
+.. automethod:: MeshDescriptor.mesh_name_from_attr

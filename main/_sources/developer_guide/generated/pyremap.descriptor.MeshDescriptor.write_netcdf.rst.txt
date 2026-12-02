@@ -1,0 +1,6 @@
+﻿pyremap.descriptor.MeshDescriptor.write\_netcdf
+===============================================
+
+.. currentmodule:: pyremap.descriptor
+
+.. automethod:: MeshDescriptor.write_netcdf

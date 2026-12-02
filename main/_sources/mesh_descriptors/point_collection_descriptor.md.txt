@@ -12,14 +12,19 @@ The `PointCollectionDescriptor` class describes a set of points with latitude an
 ## Attributes
 - `lat`: Latitude values of the points.
 - `lon`: Longitude values of the points.
+- `units`: `'degrees'` (the default) or `'radians'`.
 
 ## Methods
 - `to_scrip`: Converts the point collection to a SCRIP file.
 
 ## Example
 ```python
+import numpy as np
+
 from pyremap import PointCollectionDescriptor
 
+lat = np.array([-75.0, -70.0, -65.0])
+lon = np.array([0.0, 30.0, 60.0])
 descriptor = PointCollectionDescriptor(lat, lon, "point_collection")
 descriptor.to_scrip("points.scrip.nc")
 ```

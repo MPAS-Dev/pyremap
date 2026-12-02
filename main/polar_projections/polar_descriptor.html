@@ -88,11 +88,20 @@
              
   <section class="tex2jax_ignore mathjax_ignore" id="polar-descriptor">
 <h1>Polar Descriptor<a class="headerlink" href="#polar-descriptor" title="Link to this heading"></a></h1>
-<p>The polar descriptor provides metadata and configuration for polar (Arctic or Antarctic) projections in pyremap. It helps define the parameters and characteristics of these projections.</p>
+<p>A polar descriptor is a
+<a class="reference internal" href="../developer_guide/generated/pyremap.descriptor.ProjectionGridDescriptor.html#pyremap.descriptor.ProjectionGridDescriptor" title="pyremap.descriptor.ProjectionGridDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProjectionGridDescriptor</span></code></a>
+for a polar stereographic grid centered on the North or South Pole, using the
+<a class="reference internal" href="arctic_stereographic.html"><span class="std std-doc">Arctic</span></a> or <a class="reference internal" href="antarctic_stereographic.html"><span class="std std-doc">Antarctic</span></a>
+stereographic projection.</p>
 <section id="usage-in-pyremap">
 <h2>Usage in pyremap<a class="headerlink" href="#usage-in-pyremap" title="Link to this heading"></a></h2>
-<p>The polar descriptor can be used to define and manage projection parameters for polar regions.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.polar</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_polar_descriptor</span>
+<p><code class="docutils literal notranslate"><span class="pre">get_polar_descriptor(lx,</span> <span class="pre">ly,</span> <span class="pre">dx,</span> <span class="pre">dy,</span> <span class="pre">projection)</span></code> creates a grid with size
+<code class="docutils literal notranslate"><span class="pre">lx</span></code> by <code class="docutils literal notranslate"><span class="pre">ly</span></code> and resolution <code class="docutils literal notranslate"><span class="pre">dx</span></code> by <code class="docutils literal notranslate"><span class="pre">dy</span></code> (all in km), where <code class="docutils literal notranslate"><span class="pre">projection</span></code> is
+<code class="docutils literal notranslate"><span class="pre">'arctic'</span></code> or <code class="docutils literal notranslate"><span class="pre">'antarctic'</span></code> (the default).  The mesh name is something like
+<code class="docutils literal notranslate"><span class="pre">6000.0x5000.0km_10.0km_Arctic_stereo</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">get_polar_descriptor_from_file(filename,</span> <span class="pre">projection)</span></code> instead reads the <code class="docutils literal notranslate"><span class="pre">x</span></code>
+and <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinates (in meters) of the grid from a file.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_polar_descriptor</span>
 
 <span class="c1"># Example: Create a polar descriptor for the Arctic</span>
 <span class="n">arctic_descriptor</span> <span class="o">=</span> <span class="n">get_polar_descriptor</span><span class="p">(</span>
@@ -114,7 +123,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

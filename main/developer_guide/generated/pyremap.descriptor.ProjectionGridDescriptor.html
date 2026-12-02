@@ -108,13 +108,13 @@ defined by a <code class="docutils literal notranslate"><span class="pre">pyproj
 <dl class="field-list simple">
 <dt class="field-odd">Variables<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>projection</strong> (<em>pyproj.Proj</em>) – The projection used to map from grid x-y space to latitude and
+<li><p><strong>projection</strong> (<a class="reference external" href="https://pyproj4.github.io/pyproj/stable/api/proj.html#pyproj.Proj" title="(in pyproj v3.7.2)"><em>pyproj.Proj</em></a>) – The projection used to map from grid x-y space to latitude and
 longitude</p></li>
-<li><p><strong>lat_lon_projection</strong> (<em>pyproj.Proj</em>) – lat-lon projection used to transform from x-y to lat-lon space</p></li>
-<li><p><strong>x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The latitude coordinate at grid-cell centers</p></li>
-<li><p><strong>y</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The longitude coordinate at grid-cell centers</p></li>
-<li><p><strong>x_corner</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The latitude coordinate at grid-cell corners</p></li>
-<li><p><strong>y_corner</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The longitude coordinate at grid-cell corners</p></li>
+<li><p><strong>lat_lon_projection</strong> (<a class="reference external" href="https://pyproj4.github.io/pyproj/stable/api/proj.html#pyproj.Proj" title="(in pyproj v3.7.2)"><em>pyproj.Proj</em></a>) – lat-lon projection used to transform from x-y to lat-lon space</p></li>
+<li><p><strong>x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The x coordinate at grid-cell centers</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The y coordinate at grid-cell centers</p></li>
+<li><p><strong>x_corner</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The x coordinate at grid-cell corners</p></li>
+<li><p><strong>y_corner</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – The y coordinate at grid-cell corners</p></li>
 <li><p><strong>history</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The history attribute written to SCRIP files</p></li>
 <li><p><strong>x_var_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name of the x variable</p></li>
 <li><p><strong>y_var_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The name of the y variable</p></li>
@@ -128,7 +128,7 @@ longitude</p></li>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>projection</strong> (<em>pyproj.Proj</em>) – The projection used to map from grid x-y space to latitude and
+<li><p><strong>projection</strong> (<a class="reference external" href="https://pyproj4.github.io/pyproj/stable/api/proj.html#pyproj.Proj" title="(in pyproj v3.7.2)"><em>pyproj.Proj</em></a>) – The projection used to map from grid x-y space to latitude and
 longitude</p></li>
 <li><p><strong>mesh_name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The name of the grid (e.g. <code class="docutils literal notranslate"><span class="pre">'10km_Antarctic_stereo'</span></code>)</p></li>
 </ul>
@@ -143,12 +143,12 @@ longitude</p></li>
 <td><p>Constructor stores the projection</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="pyremap.descriptor.ProjectionGridDescriptor.create.html#pyremap.descriptor.ProjectionGridDescriptor.create" title="pyremap.descriptor.ProjectionGridDescriptor.create"><code class="xref py py-obj docutils literal notranslate"><span class="pre">create</span></code></a>(projection, x, y, mesh_name)</p></td>
-<td><p>Given x and y coordinates defining the axes of the logically rectangular grid, save the coordinates interpolate/extrapolate to locate corners.</p></td>
+<td><p>Given x and y coordinates defining the axes of the logically rectangular grid, save the coordinates and interpolate/extrapolate to locate corners.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">mesh_name_from_attr</span></code>(ds)</p></td>
 <td><p>Get the mesh name from the dataset attributes if not already set</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_to_lat_lon</span></code>(x, y)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pyremap.descriptor.ProjectionGridDescriptor.project_to_lat_lon.html#pyremap.descriptor.ProjectionGridDescriptor.project_to_lat_lon" title="pyremap.descriptor.ProjectionGridDescriptor.project_to_lat_lon"><code class="xref py py-obj docutils literal notranslate"><span class="pre">project_to_lat_lon</span></code></a>(x, y)</p></td>
 <td><p>Given x and y locations of points in a projection, returns the corresponding latitude and longitude of each point.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="pyremap.descriptor.ProjectionGridDescriptor.read.html#pyremap.descriptor.ProjectionGridDescriptor.read" title="pyremap.descriptor.ProjectionGridDescriptor.read"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read</span></code></a>(projection, filename[, mesh_name, ...])</p></td>
@@ -177,7 +177,7 @@ longitude</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

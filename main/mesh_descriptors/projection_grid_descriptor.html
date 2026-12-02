@@ -99,20 +99,28 @@
 <p id="index-0">A descriptor for grids based on map projections.</p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">ProjectionGridDescriptor</span></code> class describes grids defined by map projections.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">ProjectionGridDescriptor</span></code> class describes logically rectangular grids
+with 1D <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> coordinates (in meters) in a map projection.  These grids
+are always treated as regional.  See
+<a class="reference internal" href="../polar_projections/index.html"><span class="std std-doc">Polar Projections</span></a> for common polar
+stereographic projections and grids.</p>
 </section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">projection</span></code>: The map projection used for the grid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">projection</span></code>: The <code class="docutils literal notranslate"><span class="pre">pyproj.Proj</span></code> map projection used for the grid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>: The coordinates of cell centers in the projection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">x_corner</span></code>, <code class="docutils literal notranslate"><span class="pre">y_corner</span></code>: The coordinates of cell corners in the projection.</p></li>
 </ul>
 </section>
 <section id="methods">
 <h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">read</span></code>: Reads a projection grid from a file.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">create</span></code>: Creates a projection grid programmatically.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">create</span></code>: Creates a projection grid from 1D arrays of <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> at cell
+centers.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">to_scrip</span></code>: Converts the grid to a SCRIP file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">project_to_lat_lon</span></code>: Transforms <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> to latitude and longitude.</p></li>
 </ul>
 </section>
 <section id="grid-cell-corners">
@@ -125,9 +133,20 @@ projection space to latitude and longitude by <code class="docutils literal notr
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectionGridDescriptor</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyproj</span>
 
-<span class="n">descriptor</span> <span class="o">=</span> <span class="n">ProjectionGridDescriptor</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">projection</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProjectionGridDescriptor</span>
+
+<span class="n">projection</span> <span class="o">=</span> <span class="n">pyproj</span><span class="o">.</span><span class="n">Proj</span><span class="p">(</span>
+    <span class="s2">"+proj=stere +lat_ts=-71.0 +lat_0=-90 +lon_0=0.0 +k_0=1.0 "</span>
+    <span class="s2">"+x_0=0.0 +y_0=0.0 +ellps=WGS84"</span>
+<span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">3000e3</span><span class="p">,</span> <span class="mf">3000e3</span><span class="p">,</span> <span class="mi">601</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">2500e3</span><span class="p">,</span> <span class="mf">2500e3</span><span class="p">,</span> <span class="mi">501</span><span class="p">)</span>
+<span class="n">descriptor</span> <span class="o">=</span> <span class="n">ProjectionGridDescriptor</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">projection</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">mesh_name</span><span class="o">=</span><span class="s2">"6000x5000km_10km_Antarctic_stereo"</span>
+<span class="p">)</span>
 <span class="n">descriptor</span><span class="o">.</span><span class="n">to_scrip</span><span class="p">(</span><span class="s2">"grid.scrip.nc"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -145,7 +164,7 @@ projection space to latitude and longitude by <code class="docutils literal notr
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

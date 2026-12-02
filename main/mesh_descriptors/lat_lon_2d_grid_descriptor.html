@@ -99,13 +99,18 @@
 <p id="index-0">A descriptor for 2D latitude-longitude grids.</p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">LatLon2DGridDescriptor</span></code> class is used for grids where latitude and longitude are defined as 2D arrays.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">LatLon2DGridDescriptor</span></code> class is used for logically rectangular grids
+where latitude and longitude are defined as 2D arrays.  Since it is hard to
+tell from 2D latitude and longitude whether such a grid is global, it is
+treated as regional unless <code class="docutils literal notranslate"><span class="pre">regional=False</span></code> is passed to <code class="docutils literal notranslate"><span class="pre">read()</span></code>.</p>
 </section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">lat_2d</span></code>: 2D array of latitude values.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">lon_2d</span></code>: 2D array of longitude values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">lon</span></code>: 2D arrays of latitude and longitude at cell centers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lat_corner</span></code>, <code class="docutils literal notranslate"><span class="pre">lon_corner</span></code>: 2D arrays of latitude and longitude at cell
+corners, with one more value than <code class="docutils literal notranslate"><span class="pre">lat</span></code> and <code class="docutils literal notranslate"><span class="pre">lon</span></code> in each dimension.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">units</span></code>: <code class="docutils literal notranslate"><span class="pre">'degrees'</span></code> or <code class="docutils literal notranslate"><span class="pre">'radians'</span></code>.</p></li>
 </ul>
 </section>
 <section id="methods">
@@ -117,7 +122,7 @@
 </section>
 <section id="grid-cell-corners">
 <h2>Grid-Cell Corners<a class="headerlink" href="#grid-cell-corners" title="Link to this heading"></a></h2>
-<p>As with <code class="xref py py-class docutils literal notranslate"><span class="pre">LatLonGridDescriptor</span></code>,
+<p>As with <a class="reference internal" href="../developer_guide/generated/pyremap.descriptor.LatLonGridDescriptor.html#pyremap.descriptor.LatLonGridDescriptor" title="pyremap.descriptor.LatLonGridDescriptor"><code class="xref py py-class docutils literal notranslate"><span class="pre">LatLonGridDescriptor</span></code></a>,
 <code class="docutils literal notranslate"><span class="pre">read()</span></code> uses the CF <code class="docutils literal notranslate"><span class="pre">bounds</span></code> of the latitude and longitude variables to find
 grid-cell corners when they are available.  For 2D coordinates, the bounds
 give the 4 vertices of each cell:</p>
@@ -138,7 +143,7 @@ raised.</p>
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatLon2DGridDescriptor</span>
 
-<span class="n">descriptor</span> <span class="o">=</span> <span class="n">LatLon2DGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"grid.nc"</span><span class="p">)</span>
+<span class="n">descriptor</span> <span class="o">=</span> <span class="n">LatLon2DGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"grid.nc"</span><span class="p">,</span> <span class="n">regional</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">descriptor</span><span class="o">.</span><span class="n">to_scrip</span><span class="p">(</span><span class="s2">"grid.scrip.nc"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -156,7 +161,7 @@ raised.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

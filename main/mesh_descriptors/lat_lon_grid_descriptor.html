@@ -99,22 +99,31 @@
 <p id="index-0">A descriptor for latitude-longitude grids.</p>
 <section id="overview">
 <h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">LatLonGridDescriptor</span></code> class is used to describe a regular latitude-longitude grid.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">LatLonGridDescriptor</span></code> class is used to describe a latitude-longitude grid
+where latitude and longitude are 1D coordinates.</p>
 </section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">lat</span></code>: Latitude values.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">lon</span></code>: Longitude values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lat</span></code>, <code class="docutils literal notranslate"><span class="pre">lon</span></code>: Latitude and longitude of cell centers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">lat_corner</span></code>, <code class="docutils literal notranslate"><span class="pre">lon_corner</span></code>: Latitude and longitude of cell corners, with one
+more value than <code class="docutils literal notranslate"><span class="pre">lat</span></code> and <code class="docutils literal notranslate"><span class="pre">lon</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">units</span></code>: <code class="docutils literal notranslate"><span class="pre">'degrees'</span></code> or <code class="docutils literal notranslate"><span class="pre">'radians'</span></code>.</p></li>
 </ul>
 </section>
 <section id="methods">
 <h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">read</span></code>: Reads a latitude-longitude grid from a file.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">create</span></code>: Creates a latitude-longitude grid programmatically.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">create</span></code>: Creates a latitude-longitude grid from 1D arrays of corner
+latitude and longitude.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">to_scrip</span></code>: Converts the grid to a SCRIP file.</p></li>
 </ul>
+<p>The function <code class="docutils literal notranslate"><span class="pre">get_lat_lon_descriptor(dlon,</span> <span class="pre">dlat)</span></code> is a shortcut for creating a
+global grid with a given resolution in degrees.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">mesh_name</span></code> is not given, the grid is named after its resolution (e.g.
+<code class="docutils literal notranslate"><span class="pre">0.5x0.5degree</span></code>).  If <code class="docutils literal notranslate"><span class="pre">regional</span></code> is not given, the grid is treated as global
+if it is periodic in longitude and regional otherwise.</p>
 </section>
 <section id="grid-cell-corners">
 <h2>Grid-Cell Corners<a class="headerlink" href="#grid-cell-corners" title="Link to this heading"></a></h2>
@@ -137,10 +146,23 @@ first of these cases.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatLonGridDescriptor</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">descriptor</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatLonGridDescriptor</span><span class="p">,</span> <span class="n">get_lat_lon_descriptor</span>
+
+<span class="c1"># a global 1-degree grid from the latitude and longitude of cell corners</span>
+<span class="n">lat_corner</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">90.0</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">,</span> <span class="mi">181</span><span class="p">)</span>
+<span class="n">lon_corner</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">180.0</span><span class="p">,</span> <span class="mf">180.0</span><span class="p">,</span> <span class="mi">361</span><span class="p">)</span>
+<span class="n">descriptor</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">lat_corner</span><span class="p">,</span> <span class="n">lon_corner</span><span class="p">)</span>
 <span class="n">descriptor</span><span class="o">.</span><span class="n">to_scrip</span><span class="p">(</span><span class="s2">"grid.scrip.nc"</span><span class="p">)</span>
+
+<span class="c1"># the same grid made with the shortcut</span>
+<span class="n">descriptor</span> <span class="o">=</span> <span class="n">get_lat_lon_descriptor</span><span class="p">(</span><span class="n">dlon</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">dlat</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="c1"># a grid read from a file</span>
+<span class="n">descriptor</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span>
+    <span class="s2">"grid.nc"</span><span class="p">,</span> <span class="n">lat_var_name</span><span class="o">=</span><span class="s2">"lat"</span><span class="p">,</span> <span class="n">lon_var_name</span><span class="o">=</span><span class="s2">"lon"</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -157,7 +179,7 @@ first of these cases.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

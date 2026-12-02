@@ -93,9 +93,11 @@
 <section id="installation">
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
 <p>To install <code class="docutils literal notranslate"><span class="pre">pyremap</span></code>, use <code class="docutils literal notranslate"><span class="pre">conda</span></code> (from the <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> channel):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>pyremap
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>pyremap
 </pre></div>
 </div>
+<p>This also installs ESMF, which provides <code class="docutils literal notranslate"><span class="pre">ESMF_RegridWeightGen</span></code> for building
+mapping files, and NCO, which provides <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> for remapping data files.</p>
 </section>
 <section id="basic-usage">
 <h2>Basic Usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h2>
@@ -105,10 +107,12 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">LatLonGridDescriptor</span><span class="p">,</span> <span class="n">MpasCellMeshDescriptor</span>
 
 <span class="c1"># Define a source grid (e.g., a regular latitude-longitude grid)</span>
-<span class="n">source_grid</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="s1">'source_grid.nc'</span><span class="p">)</span>
+<span class="n">source_grid</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'source_grid.nc'</span><span class="p">)</span>
 
-<span class="c1"># Define a destination grid (e.g., an unstructured mesh)</span>
-<span class="n">destination_grid</span> <span class="o">=</span> <span class="n">MpasCellMeshDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="s1">'destination_grid.nc'</span><span class="p">)</span>
+<span class="c1"># Define a destination grid (e.g., an unstructured MPAS mesh)</span>
+<span class="n">destination_grid</span> <span class="o">=</span> <span class="n">MpasCellMeshDescriptor</span><span class="p">(</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s1">'destination_mesh.nc'</span><span class="p">,</span> <span class="n">mesh_name</span><span class="o">=</span><span class="s1">'oQU240'</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -136,11 +140,19 @@
 <span class="p">)</span>
 </pre></div>
 </div>
+<p>Alternatively, remap an <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code> in memory:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
+
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s1">'source_data.nc'</span><span class="p">)</span>
+<span class="n">ds_remapped</span> <span class="o">=</span> <span class="n">remapper</span><span class="o">.</span><span class="n">remap_numpy</span><span class="p">(</span><span class="n">ds</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 </section>
 <section id="additional-resources">
 <h2>Additional Resources<a class="headerlink" href="#additional-resources" title="Link to this heading"></a></h2>
-<p>For more detailed examples and advanced usage, refer to the <a class="reference internal" href="index.html#id1"><span class="std std-ref">documentation</span></a>.</p>
+<p>For more detailed usage, see <a class="reference internal" href="remapper/index.html"><span class="std std-doc">Remapper</span></a> and the
+<a class="reference internal" href="examples/index.html"><span class="std std-doc">Examples</span></a>.</p>
 </section>
 </section>
 
@@ -155,7 +167,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

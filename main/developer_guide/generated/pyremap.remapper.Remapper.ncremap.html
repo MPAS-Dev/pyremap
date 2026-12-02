@@ -103,10 +103,8 @@
 <dl class="py method">
 <dt class="sig sig-object py" id="pyremap.remapper.Remapper.ncremap">
 <span class="sig-prename descclassname"><span class="pre">Remapper.</span></span><span class="sig-name descname"><span class="pre">ncremap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variable_list</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">renormalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace_mpas_fill</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parallel_exec</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/pyremap/remapper/remapper.html#Remapper.ncremap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyremap.remapper.Remapper.ncremap" title="Link to this definition"></a></dt>
-<dd><p>Given a source file defining either an MPAS mesh or a lat-lon grid and
-a destination file or set of arrays defining a lat-lon grid, constructs
-a mapping file used for interpolation between the source and
-destination grids.</p>
+<dd><p>Remap a file with data on the source grid to the destination grid
+using the <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> tool from NCO and the mapping file.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -118,7 +116,7 @@ mapped</p></li>
 exists. If <cite>False</cite>, and the destination file is already present,
 the function does nothing and returns immediately</p></li>
 <li><p><strong>renormalize</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – A threshold to use to renormalize the data</p></li>
-<li><p><strong>logger</strong> (<a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><em>logging.Logger</em></a><em>, </em><em>optional</em>) – A logger to which ncclimo output should be redirected</p></li>
+<li><p><strong>logger</strong> (<a class="reference external" href="https://docs.python.org/3/library/logging.html#logging.Logger" title="(in Python v3.15)"><em>logging.Logger</em></a><em>, </em><em>optional</em>) – A logger to which ncremap output should be redirected</p></li>
 <li><p><strong>replace_mpas_fill</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – For MPAS meshes, whether add a <code class="docutils literal notranslate"><span class="pre">_FillValue</span></code> attribute (missing
 from MPAS output).  If this has been handled before the call,
 replacing the fill value again may cause errors.</p></li>
@@ -131,8 +129,7 @@ for ncremap.</p></li>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> is not in the system path.</p></li>
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">mapping_file_name</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> (meaning no remapping is
-    needed).</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If the source grid is a point collection.</p></li>
 </ul>
 </dd>
 </dl>
@@ -151,7 +148,7 @@ for ncremap.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

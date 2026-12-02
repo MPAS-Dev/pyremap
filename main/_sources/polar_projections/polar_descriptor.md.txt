@@ -1,13 +1,23 @@
 # Polar Descriptor
 
-The polar descriptor provides metadata and configuration for polar (Arctic or Antarctic) projections in pyremap. It helps define the parameters and characteristics of these projections.
+A polar descriptor is a
+{py:class}`ProjectionGridDescriptor <pyremap.descriptor.ProjectionGridDescriptor>`
+for a polar stereographic grid centered on the North or South Pole, using the
+[Arctic](arctic_stereographic.md) or [Antarctic](antarctic_stereographic.md)
+stereographic projection.
 
 ## Usage in pyremap
 
-The polar descriptor can be used to define and manage projection parameters for polar regions.
+`get_polar_descriptor(lx, ly, dx, dy, projection)` creates a grid with size
+`lx` by `ly` and resolution `dx` by `dy` (all in km), where `projection` is
+`'arctic'` or `'antarctic'` (the default).  The mesh name is something like
+`6000.0x5000.0km_10.0km_Arctic_stereo`.
+
+`get_polar_descriptor_from_file(filename, projection)` instead reads the `x`
+and `y` coordinates (in meters) of the grid from a file.
 
 ```python
-from pyremap.polar import get_polar_descriptor
+from pyremap import get_polar_descriptor
 
 # Example: Create a polar descriptor for the Arctic
 arctic_descriptor = get_polar_descriptor(

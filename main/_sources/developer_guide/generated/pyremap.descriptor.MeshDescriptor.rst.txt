@@ -1,0 +1,25 @@
+﻿pyremap.descriptor.MeshDescriptor
+=================================
+
+.. currentmodule:: pyremap.descriptor
+
+.. autoclass:: MeshDescriptor
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~MeshDescriptor.__init__
+      ~MeshDescriptor.mesh_name_from_attr
+      ~MeshDescriptor.to_scrip
+      ~MeshDescriptor.write_netcdf
+   
+   
+
+   
+   
+   

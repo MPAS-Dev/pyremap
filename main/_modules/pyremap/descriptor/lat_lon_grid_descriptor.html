@@ -165,6 +165,9 @@
 <span class="sd">    lon_corner : Optional[numpy.ndarray]</span>
 <span class="sd">        The longitude coordinate at grid-cell corners</span>
 
+<span class="sd">    units : Optional[{'degrees', 'radians'}]</span>
+<span class="sd">        The units of the latitude and longitude coordinates</span>
+
 <span class="sd">    history : Optional[str]</span>
 <span class="sd">        The history attribute written to SCRIP files</span>
 <span class="sd">    """</span>
@@ -181,8 +184,8 @@
 
 <span class="sd">        regional : bool or None, optional</span>
 <span class="sd">            Whether this is a regional or global grid.  If ``None``, this will</span>
-<span class="sd">            be determined automatically by checking the limits of the corner</span>
-<span class="sd">            latitude and longitude to see if they cover the globe.</span>
+<span class="sd">            be determined automatically based on whether the grid is periodic</span>
+<span class="sd">            in longitude.</span>
 <span class="sd">        """</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">mesh_name</span><span class="o">=</span><span class="n">mesh_name</span><span class="p">,</span> <span class="n">regional</span><span class="o">=</span><span class="n">regional</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">lat</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
@@ -220,8 +223,8 @@
 <span class="sd">            supplied directly)</span>
 
 <span class="sd">        ds : xarray.Dataset, optional</span>
-<span class="sd">            The path of the file containing the lat-lon grid (if supplied,</span>
-<span class="sd">            ``filename`` will be ignored)</span>
+<span class="sd">            A data set containing the lat-lon grid (if supplied, ``filename``</span>
+<span class="sd">            will be ignored)</span>
 
 <span class="sd">        lat_var_name, lon_var_name : str, optional</span>
 <span class="sd">            The name of the latitude and longitude variables in the grid file</span>
@@ -232,8 +235,8 @@
 
 <span class="sd">        regional : bool or None, optional</span>
 <span class="sd">            Whether this is a regional or global grid.  If ``None``, this will</span>
-<span class="sd">            be determined automatically by checking the limits of the corner</span>
-<span class="sd">            latitude and longitude to see if they cover the globe.</span>
+<span class="sd">            be determined automatically based on whether the grid is periodic</span>
+<span class="sd">            in longitude.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">ds</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
@@ -297,8 +300,8 @@
 
 <span class="sd">        regional : bool or None, optional</span>
 <span class="sd">            Whether this is a regional or global grid.  If ``None``, this will</span>
-<span class="sd">            be determined automatically by checking the limits of the corner</span>
-<span class="sd">            latitude and longitude to see if they cover the globe.</span>
+<span class="sd">            be determined automatically based on whether the grid is periodic</span>
+<span class="sd">            in longitude.</span>
 <span class="sd">        """</span>
         <span class="n">descriptor</span> <span class="o">=</span> <span class="bp">cls</span><span class="p">(</span><span class="n">mesh_name</span><span class="o">=</span><span class="n">mesh_name</span><span class="p">,</span> <span class="n">regional</span><span class="o">=</span><span class="n">regional</span><span class="p">)</span>
 
@@ -472,7 +475,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

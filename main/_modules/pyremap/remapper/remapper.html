@@ -81,6 +81,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.remapper.setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">_setup_remapper</span>
 
 
+<div class="viewcode-block" id="Remapper">
+<a class="viewcode-back" href="../../../developer_guide/generated/pyremap.remapper.Remapper.html#pyremap.remapper.Remapper">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Remapper</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for remapping fields using a given mapping file.  The weights and</span>
@@ -125,10 +127,10 @@
 <span class="sd">        The NetCDF file format to use for scrip files.  The default is</span>
 <span class="sd">        ``NETCDF3_64BIT_DATA`` for compatibility with MOAB.</span>
 
-<span class="sd">    src_descriptor: pyremap.descriptor.MeshDescriptor</span>
+<span class="sd">    src_descriptor : pyremap.descriptor.MeshDescriptor</span>
 <span class="sd">        The source mesh descriptor</span>
 
-<span class="sd">    dst_descriptor: pyremap.descriptor.MeshDescriptor</span>
+<span class="sd">    dst_descriptor : pyremap.descriptor.MeshDescriptor</span>
 <span class="sd">        The destination mesh descriptor</span>
 
 <span class="sd">    map_tool : {'esmf', 'moab'}</span>
@@ -136,11 +138,11 @@
 <span class="sd">        ``esmf``.</span>
 
 <span class="sd">    esmf_path : str or None</span>
-<span class="sd">        The path to the ESMF installation.  If None, ``ESMF_RegridWeigthGen``</span>
+<span class="sd">        The path to the ESMF installation.  If None, ``ESMF_RegridWeightGen``</span>
 <span class="sd">        must be in the PATH.</span>
 
 <span class="sd">    moab_path : str or None</span>
-<span class="sd">        The path to the MOAB installation.  If None, ``mptempest`` and other</span>
+<span class="sd">        The path to the MOAB installation.  If None, ``mbtempest`` and other</span>
 <span class="sd">        MOAB tools must be in the PATH.</span>
 
 <span class="sd">    parallel_exec : {'mpirun', 'srun'}</span>
@@ -148,6 +150,8 @@
 <span class="sd">        additional flags.</span>
 <span class="sd">    """</span>  <span class="c1"># noqa: E501</span>
 
+<div class="viewcode-block" id="Remapper.__init__">
+<a class="viewcode-back" href="../../../developer_guide/generated/pyremap.remapper.Remapper.html#pyremap.remapper.Remapper.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">ntasks</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
@@ -164,20 +168,21 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        ntasks : int</span>
+<span class="sd">        ntasks : int, optional</span>
 <span class="sd">            the target number of MPI tasks to use</span>
 
 <span class="sd">        map_filename : str, optional</span>
-<span class="sd">            The name of the output mapping file,</span>
-<span class="sd">            ``map_{source_type}_{dest_type}_{method}.nc`` by default</span>
+<span class="sd">            The name of the output mapping file.  By default, it is</span>
+<span class="sd">            ``map_{src_mesh_name}_to_{dst_mesh_name}_{tool}{method}.nc``, e.g.</span>
+<span class="sd">            ``map_oQU240_to_0.5x0.5degree_esmfbilin.nc``</span>
 
 <span class="sd">        method : {'bilinear', 'neareststod', 'conserve'}, optional</span>
 <span class="sd">            The method of interpolation used</span>
 
-<span class="sd">        src_descriptor: pyremap.descriptor.MeshDescriptor, optional</span>
+<span class="sd">        src_descriptor : pyremap.descriptor.MeshDescriptor, optional</span>
 <span class="sd">            The source mesh descriptor</span>
 
-<span class="sd">        dst_descriptor: pyremap.descriptor.MeshDescriptor, optional</span>
+<span class="sd">        dst_descriptor : pyremap.descriptor.MeshDescriptor, optional</span>
 <span class="sd">            The destination mesh descriptor</span>
 
 <span class="sd">        map_tool : {'esmf', 'moab'}, optional</span>
@@ -189,9 +194,9 @@
 <span class="sd">            additional flags.  The default is ``mpirun``.</span>
 
 <span class="sd">        use_tmp : bool, optional</span>
-<span class="sd">            If True, use a temporary directory for the SCRIP files.  The</span>
-<span class="sd">            default is False, which means the SCRIP files will be created in</span>
-<span class="sd">            the current working directory.</span>
+<span class="sd">            If True (the default), use a temporary directory for the SCRIP</span>
+<span class="sd">            files.  If False, the SCRIP files will be created in the current</span>
+<span class="sd">            working directory.</span>
 <span class="sd">        """</span>  <span class="c1"># noqa: E501</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ntasks</span> <span class="o">=</span> <span class="n">ntasks</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">src_grid_info</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -211,7 +216,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">moab_path</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">parallel_exec</span> <span class="o">=</span> <span class="n">parallel_exec</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_ds_map</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_matrix</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_matrix</span> <span class="o">=</span> <span class="kc">None</span></div>
+
 
 <div class="viewcode-block" id="Remapper.src_from_lon_lat">
 <a class="viewcode-back" href="../../../developer_guide/generated/pyremap.remapper.Remapper.src_from_lon_lat.html#pyremap.remapper.Remapper.src_from_lon_lat">[docs]</a>
@@ -305,10 +311,12 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">dst_grid_info</span> <span class="o">=</span> <span class="n">dst</span></div>
 
 
+<div class="viewcode-block" id="Remapper.dst_global_lon_lat">
+<a class="viewcode-back" href="../../../developer_guide/generated/pyremap.remapper.Remapper.dst_global_lon_lat.html#pyremap.remapper.Remapper.dst_global_lon_lat">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">dst_global_lon_lat</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dlon</span><span class="p">,</span> <span class="n">dlat</span><span class="p">,</span> <span class="n">lon_min</span><span class="o">=-</span><span class="mf">180.0</span><span class="p">,</span> <span class="n">mesh_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Set the destination grid from a file with a longitude-latitude grid.</span>
-<span class="sd">        The latitude and longitude variables can be 1D or 2D.</span>
+<span class="sd">        Set the destination grid to a global longitude-latitude grid with the</span>
+<span class="sd">        given resolution.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -333,7 +341,8 @@
         <span class="n">dst</span><span class="p">[</span><span class="s1">'lon_min'</span><span class="p">]</span> <span class="o">=</span> <span class="n">lon_min</span>
         <span class="k">if</span> <span class="n">mesh_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">dst</span><span class="p">[</span><span class="s1">'name'</span><span class="p">]</span> <span class="o">=</span> <span class="n">mesh_name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">dst_grid_info</span> <span class="o">=</span> <span class="n">dst</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dst_grid_info</span> <span class="o">=</span> <span class="n">dst</span></div>
+
 
 <div class="viewcode-block" id="Remapper.src_from_proj">
 <a class="viewcode-back" href="../../../developer_guide/generated/pyremap.remapper.Remapper.src_from_proj.html#pyremap.remapper.Remapper.src_from_proj">[docs]</a>
@@ -448,7 +457,7 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        filename : str</span>
-<span class="sd">            A file containing the latitude-longitude grid</span>
+<span class="sd">            A file containing the longitude and latitude of the points</span>
 
 <span class="sd">        mesh_name : str</span>
 <span class="sd">            The name of the point collection</span>
@@ -527,7 +536,8 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        logger : logging.Logger, optional</span>
-<span class="sd">            A logger to which ncclimo output should be redirected</span>
+<span class="sd">            A logger to which output from the mapping tool should be</span>
+<span class="sd">            redirected</span>
 <span class="sd">        """</span>
         <span class="n">_build_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span></div>
 
@@ -576,10 +586,8 @@
         <span class="n">parallel_exec</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Given a source file defining either an MPAS mesh or a lat-lon grid and</span>
-<span class="sd">        a destination file or set of arrays defining a lat-lon grid, constructs</span>
-<span class="sd">        a mapping file used for interpolation between the source and</span>
-<span class="sd">        destination grids.</span>
+<span class="sd">        Remap a file with data on the source grid to the destination grid</span>
+<span class="sd">        using the ``ncremap`` tool from NCO and the mapping file.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -602,7 +610,7 @@
 <span class="sd">            A threshold to use to renormalize the data</span>
 
 <span class="sd">        logger : logging.Logger, optional</span>
-<span class="sd">            A logger to which ncclimo output should be redirected</span>
+<span class="sd">            A logger to which ncremap output should be redirected</span>
 
 <span class="sd">        replace_mpas_fill : bool, optional</span>
 <span class="sd">            For MPAS meshes, whether add a ``_FillValue`` attribute (missing</span>
@@ -620,9 +628,8 @@
 <span class="sd">        OSError</span>
 <span class="sd">            If ``ncremap`` is not in the system path.</span>
 
-<span class="sd">        ValueError</span>
-<span class="sd">            If ``mapping_file_name`` is ``None`` (meaning no remapping is</span>
-<span class="sd">            needed).</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If the source grid is a point collection.</span>
 <span class="sd">        """</span>
         <span class="n">_setup_remapper</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
@@ -649,11 +656,12 @@
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        ds : xarray.Dataset or xarray.DataArray</span>
-<span class="sd">            The dimention(s) along ``self.sourceDimNames`` must match</span>
-<span class="sd">            ``self.src_grid_dims`` read from the mapping file.</span>
+<span class="sd">            The data to remap.  The dimension(s) in</span>
+<span class="sd">            ``self.src_descriptor.dims`` must have the sizes of the source</span>
+<span class="sd">            grid in the mapping file.</span>
 
 <span class="sd">        renormalization_threshold : float, optional</span>
-<span class="sd">            The minimum weight of a denstination cell after remapping, below</span>
+<span class="sd">            The minimum weight of a destination cell after remapping, below</span>
 <span class="sd">            which it is masked out, or ``None`` for no renormalization and</span>
 <span class="sd">            masking.</span>
 
@@ -666,6 +674,7 @@
 <span class="sd">            replaced by ``self.dst_descriptor.dims``.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_remap_numpy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ds</span><span class="p">,</span> <span class="n">renormalization_threshold</span><span class="p">)</span></div>
+</div>
 
 </pre></div>
 
@@ -676,7 +685,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

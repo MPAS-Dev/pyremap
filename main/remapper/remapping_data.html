@@ -102,26 +102,48 @@ grid to the destination grid.</p>
 <section id="methods">
 <h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">ncremap</span></code>: Use the NCO <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> tool to remap data.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">remap_numpy</span></code>: Use sparse matrix multiplication in <code class="docutils literal notranslate"><span class="pre">numpy</span></code> to remap data.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ncremap</span></code>: Use the NCO <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> tool to remap a NetCDF file.  Options
+include <code class="docutils literal notranslate"><span class="pre">variable_list</span></code> (the variables to remap, all by default),
+<code class="docutils literal notranslate"><span class="pre">overwrite</span></code> and <code class="docutils literal notranslate"><span class="pre">renormalize</span></code>.  A point collection cannot be the source
+grid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">remap_numpy</span></code>: Remap an <code class="docutils literal notranslate"><span class="pre">xarray.Dataset</span></code> or <code class="docutils literal notranslate"><span class="pre">xarray.DataArray</span></code> in memory
+with sparse matrix multiplication and return the result.  Variables that
+don’t have the source grid’s dimensions are copied unchanged.</p></li>
 </ul>
+<p>With <code class="docutils literal notranslate"><span class="pre">renormalize</span></code> (for <code class="docutils literal notranslate"><span class="pre">ncremap</span></code>) or <code class="docutils literal notranslate"><span class="pre">renormalization_threshold</span></code> (for
+<code class="docutils literal notranslate"><span class="pre">remap_numpy</span></code>), source values that are missing (<code class="docutils literal notranslate"><span class="pre">NaN</span></code> for <code class="docutils literal notranslate"><span class="pre">remap_numpy</span></code>) are
+left out, results are renormalized by the weight of valid source data, and
+destination cells where that weight is below the threshold are masked.</p>
 </section>
 <section id="attributes">
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">map_filename</span></code>: The mapping file to use for remapping data.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">remap_tool</span></code>: The tool or method to use for remapping (e.g., <code class="docutils literal notranslate"><span class="pre">ncremap</span></code>, <code class="docutils literal notranslate"><span class="pre">remap_numpy</span></code>).</p></li>
 </ul>
+<p>To reuse a mapping file made earlier, set <code class="docutils literal notranslate"><span class="pre">map_filename</span></code> and the source and
+destination grids, and skip <code class="docutils literal notranslate"><span class="pre">build_map()</span></code>.  <code class="docutils literal notranslate"><span class="pre">remap_numpy()</span></code> uses
+<code class="docutils literal notranslate"><span class="pre">src_descriptor</span></code> and <code class="docutils literal notranslate"><span class="pre">dst_descriptor</span></code>, which the <code class="docutils literal notranslate"><span class="pre">src_from_*()</span></code> and
+<code class="docutils literal notranslate"><span class="pre">dst_from_*()</span></code> methods only set up when <code class="docutils literal notranslate"><span class="pre">build_map()</span></code>, <code class="docutils literal notranslate"><span class="pre">prepare_map()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ncremap()</span></code> is called, so set these attributes directly in this case.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 
-<span class="n">remapper</span> <span class="o">=</span> <span class="n">Remapper</span><span class="p">()</span>
-<span class="n">remapper</span><span class="o">.</span><span class="n">src_from_lon_lat</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">)</span>
-<span class="n">remapper</span><span class="o">.</span><span class="n">dst_from_lon_lat</span><span class="p">(</span><span class="n">lat_out</span><span class="p">,</span> <span class="n">lon_out</span><span class="p">)</span>
-<span class="n">remapper</span><span class="o">.</span><span class="n">build_map</span><span class="p">(</span><span class="s2">"map.nc"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"bilinear"</span><span class="p">,</span> <span class="n">map_tool</span><span class="o">=</span><span class="s2">"esmf"</span><span class="p">)</span>
-<span class="n">remapper</span><span class="o">.</span><span class="n">remap_numpy</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.nc"</span><span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span>
+
+<span class="n">remapper</span> <span class="o">=</span> <span class="n">Remapper</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"bilinear"</span><span class="p">)</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">src_from_mpas</span><span class="p">(</span><span class="s2">"mesh.nc"</span><span class="p">,</span> <span class="n">mesh_name</span><span class="o">=</span><span class="s2">"oQU240"</span><span class="p">)</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">dst_global_lon_lat</span><span class="p">(</span><span class="n">dlon</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">dlat</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">build_map</span><span class="p">()</span>
+
+<span class="c1"># remap a file with ncremap</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">ncremap</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">,</span> <span class="s2">"output.nc"</span><span class="p">)</span>
+
+<span class="c1"># remap a data set in memory</span>
+<span class="n">ds</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">open_dataset</span><span class="p">(</span><span class="s2">"input.nc"</span><span class="p">)</span>
+<span class="n">ds_out</span> <span class="o">=</span> <span class="n">remapper</span><span class="o">.</span><span class="n">remap_numpy</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">renormalization_threshold</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="n">ds_out</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="s2">"output_numpy.nc"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -138,7 +160,7 @@ grid to the destination grid.</p>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

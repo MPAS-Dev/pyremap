@@ -1,0 +1,6 @@
+﻿pyremap.descriptor.MeshDescriptor.to\_scrip
+===========================================
+
+.. currentmodule:: pyremap.descriptor
+
+.. automethod:: MeshDescriptor.to_scrip

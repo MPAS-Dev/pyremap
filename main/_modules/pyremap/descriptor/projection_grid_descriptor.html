@@ -119,16 +119,16 @@
 <span class="sd">        lat-lon projection used to transform from x-y to lat-lon space</span>
 
 <span class="sd">    x : numpy.ndarray</span>
-<span class="sd">        The latitude coordinate at grid-cell centers</span>
+<span class="sd">        The x coordinate at grid-cell centers</span>
 
 <span class="sd">    y : numpy.ndarray</span>
-<span class="sd">        The longitude coordinate at grid-cell centers</span>
+<span class="sd">        The y coordinate at grid-cell centers</span>
 
 <span class="sd">    x_corner : numpy.ndarray</span>
-<span class="sd">        The latitude coordinate at grid-cell corners</span>
+<span class="sd">        The x coordinate at grid-cell corners</span>
 
 <span class="sd">    y_corner : numpy.ndarray</span>
-<span class="sd">        The longitude coordinate at grid-cell corners</span>
+<span class="sd">        The y coordinate at grid-cell corners</span>
 
 <span class="sd">    history : str</span>
 <span class="sd">        The history attribute written to SCRIP files</span>
@@ -191,7 +191,7 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        projection : pyproj.Proj object</span>
+<span class="sd">        projection : pyproj.Proj</span>
 <span class="sd">            The projection used to map from grid x-y space to latitude and</span>
 <span class="sd">            longitude</span>
 
@@ -201,7 +201,7 @@
 <span class="sd">        mesh_name : str, optional</span>
 <span class="sd">            The name of the grid (e.g. ``'10km_Antarctic_stereo'``).  If not</span>
 <span class="sd">            provided, the data set in ``filename`` must have a global</span>
-<span class="sd">            attribute ``mesh_name`` of ``meshName`` that will be used instead.</span>
+<span class="sd">            attribute ``mesh_name`` or ``meshName`` that will be used instead.</span>
 
 <span class="sd">        x_var_name, y_var_name : str, optional</span>
 <span class="sd">            The name of the x and y (in meters) variables in the grid file</span>
@@ -238,12 +238,12 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">projection</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">mesh_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Given x and y coordinates defining the axes of the logically</span>
-<span class="sd">        rectangular grid, save the coordinates interpolate/extrapolate to</span>
+<span class="sd">        rectangular grid, save the coordinates and interpolate/extrapolate to</span>
 <span class="sd">        locate corners.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        projection : pyproj.Proj object</span>
+<span class="sd">        projection : pyproj.Proj</span>
 <span class="sd">            The projection used to map from grid x-y space to latitude and</span>
 <span class="sd">            longitude</span>
 
@@ -346,6 +346,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">write_netcdf</span><span class="p">(</span><span class="n">ds</span><span class="p">,</span> <span class="n">scrip_filename</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="ProjectionGridDescriptor.project_to_lat_lon">
+<a class="viewcode-back" href="../../../developer_guide/generated/pyremap.descriptor.ProjectionGridDescriptor.project_to_lat_lon.html#pyremap.descriptor.ProjectionGridDescriptor.project_to_lat_lon">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">project_to_lat_lon</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Given x and y locations of points in a projection, returns the</span>
@@ -372,7 +374,8 @@
         <span class="p">)</span>
         <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="n">transformer</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span>
+        <span class="k">return</span> <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_set_coords</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x_var_name</span><span class="p">,</span> <span class="n">y_var_name</span><span class="p">,</span> <span class="n">x_dim_name</span><span class="p">,</span> <span class="n">y_dim_name</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -420,7 +423,7 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

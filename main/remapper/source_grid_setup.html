@@ -105,17 +105,24 @@
 <section id="methods">
 <h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">src_from_lon_lat</span></code>: Create a source grid from latitude and longitude arrays.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">src_from_mpas</span></code>: Create a source grid from an MPAS mesh file.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">src_from_proj</span></code>: Create a source grid from a projected grid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src_from_lon_lat</span></code>: Read a latitude-longitude grid (with 1D or 2D latitude
+and longitude) from a file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src_from_mpas</span></code>: Read an MPAS mesh from a file.  <code class="docutils literal notranslate"><span class="pre">mesh_type</span></code> is <code class="docutils literal notranslate"><span class="pre">'cell'</span></code>
+(the default), <code class="docutils literal notranslate"><span class="pre">'edge'</span></code> or <code class="docutils literal notranslate"><span class="pre">'vertex'</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src_from_proj</span></code>: Read a projection grid from a file with 1D <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code>
+coordinates.  The projection is given either as a proj string (<code class="docutils literal notranslate"><span class="pre">proj_str</span></code>)
+or as the name of a global attribute in the file that holds one
+(<code class="docutils literal notranslate"><span class="pre">proj_attr</span></code>).</p></li>
 </ul>
+<p>These methods record which grid to use.  The source descriptor is created when
+<code class="docutils literal notranslate"><span class="pre">build_map()</span></code>, <code class="docutils literal notranslate"><span class="pre">prepare_map()</span></code> or <code class="docutils literal notranslate"><span class="pre">ncremap()</span></code> is called.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span>
 
 <span class="n">remapper</span> <span class="o">=</span> <span class="n">Remapper</span><span class="p">()</span>
-<span class="n">remapper</span><span class="o">.</span><span class="n">src_from_lon_lat</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">)</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">src_from_lon_lat</span><span class="p">(</span><span class="s1">'grid_file.nc'</span><span class="p">,</span> <span class="n">lon_var</span><span class="o">=</span><span class="s1">'lon'</span><span class="p">,</span> <span class="n">lat_var</span><span class="o">=</span><span class="s1">'lat'</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -126,7 +133,8 @@
 is periodic in longitude (i.e. its longitudes wrap a full circle). Latitude
 extent does not affect this: a zonally periodic but latitude-bounded grid (a
 polar cap or zonal band) is treated as global so that longitude wraps across
-the antimeridian.</p>
+the antimeridian.  Grids with 2D latitude and longitude are treated as
+regional.</p>
 <p>The optional <code class="docutils literal notranslate"><span class="pre">regional</span></code> argument overrides this auto-detection. Pass
 <code class="docutils literal notranslate"><span class="pre">regional=True</span></code> to force a grid to be treated as regional or <code class="docutils literal notranslate"><span class="pre">regional=False</span></code>
 to force it to be treated as global:</p>
@@ -143,11 +151,13 @@ additional capabilities not provided in the <code class="docutils literal notran
 <h3>Example<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span><span class="p">,</span> <span class="n">LatLonGridDescriptor</span>
 
-<span class="n">lat_lon_descriptor</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">file_name</span><span class="o">=</span><span class="s1">'grid_file.nc'</span><span class="p">)</span>
+<span class="n">lat_lon_descriptor</span> <span class="o">=</span> <span class="n">LatLonGridDescriptor</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s1">'grid_file.nc'</span><span class="p">)</span>
 <span class="n">remapper</span> <span class="o">=</span> <span class="n">Remapper</span><span class="p">()</span>
 <span class="n">remapper</span><span class="o">.</span><span class="n">src_descriptor</span> <span class="o">=</span> <span class="n">lat_lon_descriptor</span>
 </pre></div>
 </div>
+<p>The descriptor can also be passed to the constructor:
+<code class="docutils literal notranslate"><span class="pre">Remapper(src_descriptor=lat_lon_descriptor)</span></code>.</p>
 </section>
 </section>
 </section>
@@ -163,7 +173,7 @@ additional capabilities not provided in the <code class="docutils literal notran
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

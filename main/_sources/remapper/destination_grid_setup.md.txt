@@ -8,17 +8,24 @@ How to set up the destination grid for remapping.
 The destination grid defines the spatial representation of the output data after remapping. It can also be created from various grid types.
 
 ## Methods
-- `dst_from_lon_lat`: Create a destination grid from latitude and longitude arrays.
-- `dst_from_mpas`: Create a destination grid from an MPAS mesh file.
-- `dst_from_points`: Create a destination grid from a collection of points.
-- `dst_from_proj`: Create a destination grid from a projected grid.
+- `dst_from_lon_lat`: Read a latitude-longitude grid (with 1D or 2D latitude
+  and longitude) from a file.
+- `dst_global_lon_lat`: Create a global latitude-longitude grid with a given
+  resolution in degrees.
+- `dst_from_mpas`: Read an MPAS mesh from a file.
+- `dst_from_points`: Read a collection of points from a file.
+- `dst_from_proj`: Read a projection grid from a file.
+
+As for the source grid, these methods record which grid to use and the
+destination descriptor is created when `build_map()`, `prepare_map()` or
+`ncremap()` is called.
 
 ## Example
 ```python
 from pyremap import Remapper
 
 remapper = Remapper()
-remapper.dst_from_lon_lat(lat, lon)
+remapper.dst_global_lon_lat(dlon=1.0, dlat=1.0)
 ```
 
 ## Setting `dst_descriptor` Directly
@@ -28,10 +35,12 @@ object or need functionality not provided by the `dst_from_*()` methods.
 
 ### Example
 ```python
-from pyremap import Remapper, GridDescriptor
+from pyremap import Remapper, get_polar_descriptor
 
-# Create or load a GridDescriptor object
-dst_descriptor = GridDescriptor()
+# Create a descriptor for a 10-km Antarctic stereographic grid
+dst_descriptor = get_polar_descriptor(
+    lx=6000.0, ly=5000.0, dx=10.0, dy=10.0, projection='antarctic'
+)
 
 # Set the destination descriptor directly
 remapper = Remapper()

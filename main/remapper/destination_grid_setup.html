@@ -104,18 +104,24 @@
 <section id="methods">
 <h2>Methods<a class="headerlink" href="#methods" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_lon_lat</span></code>: Create a destination grid from latitude and longitude arrays.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_mpas</span></code>: Create a destination grid from an MPAS mesh file.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_points</span></code>: Create a destination grid from a collection of points.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_proj</span></code>: Create a destination grid from a projected grid.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_lon_lat</span></code>: Read a latitude-longitude grid (with 1D or 2D latitude
+and longitude) from a file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst_global_lon_lat</span></code>: Create a global latitude-longitude grid with a given
+resolution in degrees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_mpas</span></code>: Read an MPAS mesh from a file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_points</span></code>: Read a collection of points from a file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst_from_proj</span></code>: Read a projection grid from a file.</p></li>
 </ul>
+<p>As for the source grid, these methods record which grid to use and the
+destination descriptor is created when <code class="docutils literal notranslate"><span class="pre">build_map()</span></code>, <code class="docutils literal notranslate"><span class="pre">prepare_map()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ncremap()</span></code> is called.</p>
 </section>
 <section id="example">
 <h2>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span>
 
 <span class="n">remapper</span> <span class="o">=</span> <span class="n">Remapper</span><span class="p">()</span>
-<span class="n">remapper</span><span class="o">.</span><span class="n">dst_from_lon_lat</span><span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">)</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">dst_global_lon_lat</span><span class="p">(</span><span class="n">dlon</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">dlat</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -126,10 +132,12 @@ grid. This is useful when you already have a pre-defined grid descriptor
 object or need functionality not provided by the <code class="docutils literal notranslate"><span class="pre">dst_from_*()</span></code> methods.</p>
 <section id="id1">
 <h3>Example<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span><span class="p">,</span> <span class="n">GridDescriptor</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">Remapper</span><span class="p">,</span> <span class="n">get_polar_descriptor</span>
 
-<span class="c1"># Create or load a GridDescriptor object</span>
-<span class="n">dst_descriptor</span> <span class="o">=</span> <span class="n">GridDescriptor</span><span class="p">()</span>
+<span class="c1"># Create a descriptor for a 10-km Antarctic stereographic grid</span>
+<span class="n">dst_descriptor</span> <span class="o">=</span> <span class="n">get_polar_descriptor</span><span class="p">(</span>
+    <span class="n">lx</span><span class="o">=</span><span class="mf">6000.0</span><span class="p">,</span> <span class="n">ly</span><span class="o">=</span><span class="mf">5000.0</span><span class="p">,</span> <span class="n">dx</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">dy</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s1">'antarctic'</span>
+<span class="p">)</span>
 
 <span class="c1"># Set the destination descriptor directly</span>
 <span class="n">remapper</span> <span class="o">=</span> <span class="n">Remapper</span><span class="p">()</span>
@@ -151,7 +159,7 @@ object or need functionality not provided by the <code class="docutils literal n
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a

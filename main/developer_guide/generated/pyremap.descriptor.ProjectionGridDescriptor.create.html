@@ -104,12 +104,12 @@
 <dt class="sig sig-object py" id="pyremap.descriptor.ProjectionGridDescriptor.create">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">ProjectionGridDescriptor.</span></span><span class="sig-name descname"><span class="pre">create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">projection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mesh_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/pyremap/descriptor/projection_grid_descriptor.html#ProjectionGridDescriptor.create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyremap.descriptor.ProjectionGridDescriptor.create" title="Link to this definition"></a></dt>
 <dd><p>Given x and y coordinates defining the axes of the logically
-rectangular grid, save the coordinates interpolate/extrapolate to
+rectangular grid, save the coordinates and interpolate/extrapolate to
 locate corners.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>projection</strong> (<em>pyproj.Proj object</em>) – The projection used to map from grid x-y space to latitude and
+<li><p><strong>projection</strong> (<a class="reference external" href="https://pyproj4.github.io/pyproj/stable/api/proj.html#pyproj.Proj" title="(in pyproj v3.7.2)"><em>pyproj.Proj</em></a>) – The projection used to map from grid x-y space to latitude and
 longitude</p></li>
 <li><p><strong>x</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – One dimensional array defining the x coordinate of grid cell
 centers.</p></li>
@@ -134,7 +134,7 @@ centers.</p></li>
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright This software is open source software available under the BSD-3license. Copyright (c) 2026.</p>
+    <p>&#169; Copyright 2025-2026, Triad National Security, LLC; Lawrence Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license).</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
