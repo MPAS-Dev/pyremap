@@ -1,5 +1,6 @@
-# This file may be used to create an environment using:
+# This file may be used to create a conda environment using:
 # $ conda create --name <env> --file <this file>
+# pixi.toml defines the same environment for pixi and CI; keep them in sync.
 
 # Base
 python >=3.11
@@ -8,8 +9,8 @@ esmf
 nco >=5.4.2
 netcdf4
 numpy
-scipy
 pyproj
+scipy
 xarray >=0.10.0
 
 # Development
@@ -19,8 +20,9 @@ pip
 pre-commit
 pytest
 ruff
+setuptools >=60
 
 # Documentation
+myst-parser
 sphinx >=7.0.0
 sphinx_rtd_theme
-myst-parser

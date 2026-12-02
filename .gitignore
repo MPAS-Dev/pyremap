@@ -93,3 +93,7 @@ ENV/
 
 # ESMF logs
 PET*.Log
+
+# pixi and rattler-build
+.pixi/
+rattler-build-output/
