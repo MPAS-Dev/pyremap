@@ -298,6 +298,10 @@ def expand_scrip(ds, expand_dist, expand_factor):
         dy = y_corner[:, index] - y_center
         dz = z_corner[:, index] - z_center
         dist = np.sqrt(dx**2 + dy**2 + dz**2)
+        # a corner at the cell center (as on the boundary of an MPAS vertex
+        # mesh) has no outward direction, so it stays at the center (dx, dy
+        # and dz are zero) rather than becoming NaN from dividing by zero
+        dist = np.where(dist > 0.0, dist, 1.0)
         factor = (expand_factor * dist + expand_dist) / dist
         x_corner[:, index] = factor * dx + x_center
         y_corner[:, index] = factor * dy + y_center
