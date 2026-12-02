@@ -64,7 +64,10 @@ def _build_args(
     if variable_list is not None:
         args.extend(['-v', ','.join(variable_list)])
     if renormalize is not None:
-        regrid_args.append(f'--renormalize={renormalize}')
+        # an ncremap option, not a regrid (-R) option: for MPAS input,
+        # ncremap appends its own default threshold after the -R options,
+        # which would override this one
+        args.append(f'--renormalize={renormalize}')
     if isinstance(src_descriptor, LatLonGridDescriptor):
         regrid_args.extend(
             [
