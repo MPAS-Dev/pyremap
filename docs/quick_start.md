@@ -7,8 +7,11 @@ This guide will help you get started with `pyremap` for remapping data between d
 To install `pyremap`, use `conda` (from the `conda-forge` channel):
 
 ```bash
-conda install pyremap
+conda install -c conda-forge pyremap
 ```
+
+This also installs ESMF, which provides `ESMF_RegridWeightGen` for building
+mapping files, and NCO, which provides `ncremap` for remapping data files.
 
 ## Basic Usage
 
@@ -20,10 +23,12 @@ Here is a simple example of how to use `pyremap` to remap data from a source gri
 from pyremap import LatLonGridDescriptor, MpasCellMeshDescriptor
 
 # Define a source grid (e.g., a regular latitude-longitude grid)
-source_grid = LatLonGridDescriptor.read(file_name='source_grid.nc')
+source_grid = LatLonGridDescriptor.read(filename='source_grid.nc')
 
-# Define a destination grid (e.g., an unstructured mesh)
-destination_grid = MpasCellMeshDescriptor.read(file_name='destination_grid.nc')
+# Define a destination grid (e.g., an unstructured MPAS mesh)
+destination_grid = MpasCellMeshDescriptor(
+    filename='destination_mesh.nc', mesh_name='oQU240'
+)
 ```
 
 ### Step 2: Generate a Mapping File
@@ -51,6 +56,16 @@ remapper.ncremap(
 )
 ```
 
+Alternatively, remap an `xarray.Dataset` in memory:
+
+```python
+import xarray as xr
+
+ds = xr.open_dataset('source_data.nc')
+ds_remapped = remapper.remap_numpy(ds)
+```
+
 ## Additional Resources
 
-For more detailed examples and advanced usage, refer to the [documentation](index.md#pyremap).
+For more detailed usage, see [Remapper](remapper/index.md) and the
+[Examples](examples/index.md).

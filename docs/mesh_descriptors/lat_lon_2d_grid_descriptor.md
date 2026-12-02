@@ -5,18 +5,23 @@
 A descriptor for 2D latitude-longitude grids.
 
 ## Overview
-The `LatLon2DGridDescriptor` class is used for grids where latitude and longitude are defined as 2D arrays.
+The `LatLon2DGridDescriptor` class is used for logically rectangular grids
+where latitude and longitude are defined as 2D arrays.  Since it is hard to
+tell from 2D latitude and longitude whether such a grid is global, it is
+treated as regional unless `regional=False` is passed to `read()`.
 
 ## Attributes
-- `lat_2d`: 2D array of latitude values.
-- `lon_2d`: 2D array of longitude values.
+- `lat`, `lon`: 2D arrays of latitude and longitude at cell centers.
+- `lat_corner`, `lon_corner`: 2D arrays of latitude and longitude at cell
+  corners, with one more value than `lat` and `lon` in each dimension.
+- `units`: `'degrees'` or `'radians'`.
 
 ## Methods
 - `read`: Reads a 2D latitude-longitude grid from a file.
 - `to_scrip`: Converts the grid to a SCRIP file.
 
 ## Grid-Cell Corners
-As with {py:class}`LatLonGridDescriptor <pyremap.LatLonGridDescriptor>`,
+As with {py:class}`LatLonGridDescriptor <pyremap.descriptor.LatLonGridDescriptor>`,
 `read()` uses the CF `bounds` of the latitude and longitude variables to find
 grid-cell corners when they are available.  For 2D coordinates, the bounds
 give the 4 vertices of each cell:
@@ -37,6 +42,6 @@ raised.
 ```python
 from pyremap import LatLon2DGridDescriptor
 
-descriptor = LatLon2DGridDescriptor.read("grid.nc")
+descriptor = LatLon2DGridDescriptor.read("grid.nc", regional=False)
 descriptor.to_scrip("grid.scrip.nc")
 ```

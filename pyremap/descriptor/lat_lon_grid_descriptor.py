@@ -83,6 +83,9 @@ class LatLonGridDescriptor(MeshDescriptor):
     lon_corner : Optional[numpy.ndarray]
         The longitude coordinate at grid-cell corners
 
+    units : Optional[{'degrees', 'radians'}]
+        The units of the latitude and longitude coordinates
+
     history : Optional[str]
         The history attribute written to SCRIP files
     """
@@ -97,8 +100,8 @@ class LatLonGridDescriptor(MeshDescriptor):
 
         regional : bool or None, optional
             Whether this is a regional or global grid.  If ``None``, this will
-            be determined automatically by checking the limits of the corner
-            latitude and longitude to see if they cover the globe.
+            be determined automatically based on whether the grid is periodic
+            in longitude.
         """
         super().__init__(mesh_name=mesh_name, regional=regional)
         self.lat: Optional[np.ndarray] = None
@@ -133,8 +136,8 @@ class LatLonGridDescriptor(MeshDescriptor):
             supplied directly)
 
         ds : xarray.Dataset, optional
-            The path of the file containing the lat-lon grid (if supplied,
-            ``filename`` will be ignored)
+            A data set containing the lat-lon grid (if supplied, ``filename``
+            will be ignored)
 
         lat_var_name, lon_var_name : str, optional
             The name of the latitude and longitude variables in the grid file
@@ -145,8 +148,8 @@ class LatLonGridDescriptor(MeshDescriptor):
 
         regional : bool or None, optional
             Whether this is a regional or global grid.  If ``None``, this will
-            be determined automatically by checking the limits of the corner
-            latitude and longitude to see if they cover the globe.
+            be determined automatically based on whether the grid is periodic
+            in longitude.
         """
         if ds is None:
             ds = xr.open_dataset(filename)
@@ -207,8 +210,8 @@ class LatLonGridDescriptor(MeshDescriptor):
 
         regional : bool or None, optional
             Whether this is a regional or global grid.  If ``None``, this will
-            be determined automatically by checking the limits of the corner
-            latitude and longitude to see if they cover the globe.
+            be determined automatically based on whether the grid is periodic
+            in longitude.
         """
         descriptor = cls(mesh_name=mesh_name, regional=regional)
 

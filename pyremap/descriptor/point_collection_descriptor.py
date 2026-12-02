@@ -46,7 +46,7 @@ class PointCollectionDescriptor(MeshDescriptor):
         out_dimension='n_points',
     ):
         """
-        Constructor stores
+        Construct a descriptor for a collection of points
 
         Parameters
         ----------

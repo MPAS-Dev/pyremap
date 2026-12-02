@@ -40,16 +40,16 @@ class ProjectionGridDescriptor(MeshDescriptor):
         lat-lon projection used to transform from x-y to lat-lon space
 
     x : numpy.ndarray
-        The latitude coordinate at grid-cell centers
+        The x coordinate at grid-cell centers
 
     y : numpy.ndarray
-        The longitude coordinate at grid-cell centers
+        The y coordinate at grid-cell centers
 
     x_corner : numpy.ndarray
-        The latitude coordinate at grid-cell corners
+        The x coordinate at grid-cell corners
 
     y_corner : numpy.ndarray
-        The longitude coordinate at grid-cell corners
+        The y coordinate at grid-cell corners
 
     history : str
         The history attribute written to SCRIP files
@@ -107,7 +107,7 @@ class ProjectionGridDescriptor(MeshDescriptor):
 
         Parameters
         ----------
-        projection : pyproj.Proj object
+        projection : pyproj.Proj
             The projection used to map from grid x-y space to latitude and
             longitude
 
@@ -117,7 +117,7 @@ class ProjectionGridDescriptor(MeshDescriptor):
         mesh_name : str, optional
             The name of the grid (e.g. ``'10km_Antarctic_stereo'``).  If not
             provided, the data set in ``filename`` must have a global
-            attribute ``mesh_name`` of ``meshName`` that will be used instead.
+            attribute ``mesh_name`` or ``meshName`` that will be used instead.
 
         x_var_name, y_var_name : str, optional
             The name of the x and y (in meters) variables in the grid file
@@ -151,12 +151,12 @@ class ProjectionGridDescriptor(MeshDescriptor):
     def create(cls, projection, x, y, mesh_name):
         """
         Given x and y coordinates defining the axes of the logically
-        rectangular grid, save the coordinates interpolate/extrapolate to
+        rectangular grid, save the coordinates and interpolate/extrapolate to
         locate corners.
 
         Parameters
         ----------
-        projection : pyproj.Proj object
+        projection : pyproj.Proj
             The projection used to map from grid x-y space to latitude and
             longitude
 

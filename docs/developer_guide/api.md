@@ -2,7 +2,10 @@
 ```{index} single: API reference
 ```
 
-This page provides an auto-generated summary of the pyremap API.
+This page provides an auto-generated summary of the pyremap API.  `Remapper`,
+the mesh descriptors (other than `MeshDescriptor`), `get_lat_lon_descriptor()`,
+`get_polar_descriptor()` and `get_polar_descriptor_from_file()` can also be
+imported directly from `pyremap`.
 
 ## Mesh Descriptors
 
@@ -12,11 +15,10 @@ This page provides an auto-generated summary of the pyremap API.
 .. autosummary::
    :toctree: generated/
 
-
-   get_corners_1d
-   get_corners_2d
-   interp_extrap_corner
-   interp_extrap_corners_2d
+   MeshDescriptor
+   MeshDescriptor.to_scrip
+   MeshDescriptor.write_netcdf
+   MeshDescriptor.mesh_name_from_attr
 
    get_lat_lon_descriptor
    LatLonGridDescriptor
@@ -44,6 +46,12 @@ This page provides an auto-generated summary of the pyremap API.
    ProjectionGridDescriptor.read
    ProjectionGridDescriptor.create
    ProjectionGridDescriptor.to_scrip
+   ProjectionGridDescriptor.project_to_lat_lon
+
+   get_corners_1d
+   get_corners_2d
+   interp_extrap_corner
+   interp_extrap_corners_2d
 ```
 
 ## Remapping
@@ -54,12 +62,14 @@ This page provides an auto-generated summary of the pyremap API.
 .. autosummary::
    :toctree: generated/
 
+   Remapper
+
    Remapper.src_from_lon_lat
    Remapper.src_from_mpas
    Remapper.src_from_proj
 
-
    Remapper.dst_from_lon_lat
+   Remapper.dst_global_lon_lat
    Remapper.dst_from_mpas
    Remapper.dst_from_points
    Remapper.dst_from_proj

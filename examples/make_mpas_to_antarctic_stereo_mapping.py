@@ -12,11 +12,11 @@
 
 """
 Creates a mapping file that can be used with ncremap (NCO) to remap MPAS files
-to a latitude/longitude grid.
+to an Antarctic stereographic grid, then uses it to remap the sea-surface
+temperature from the MPAS mesh file with ncremap and with python remapping.
 
-Usage: Copy this script into the main MPAS-Analysis directory (up one level).
-Modify the grid name, the path to the MPAS grid file and the output grid
-resolution.
+Usage: Modify the mesh name, the path to the MPAS mesh file and the size and
+resolution of the output grid.
 """
 
 import xarray as xr

@@ -16,7 +16,7 @@ def version_key(name):
 
 # Mode: local or production
 parser = argparse.ArgumentParser(
-    description='Generate versions.json for MPAS-Tools documentation.')
+    description='Generate versions.json for pyremap documentation.')
 parser.add_argument(
     '--local',
     action='store_true',

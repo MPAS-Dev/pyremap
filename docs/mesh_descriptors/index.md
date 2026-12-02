@@ -17,7 +17,7 @@ for use in generating mapping (weight) files with tools like
 [ESMF](https://earthsystemmodeling.org/) or
 [MOAB](https://sigma.mcs.anl.gov/moab-library/). These mapping files can then
 be used to remap datasets using either the
-[NCO `ncremap` tool](http://nco.sourceforge.net/nco.html#ncremap) or sparse
+[NCO `ncremap` tool](https://nco.sourceforge.net/nco.html#ncremap) or sparse
 matrix multiplication in [`numpy`](https://numpy.org/).
 
 ```{toctree}

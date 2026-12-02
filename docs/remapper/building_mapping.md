@@ -6,8 +6,8 @@ How to build the mapping file for remapping.
 
 ## Overview
 The mapping file contains the weights needed to remap data from the source
-grid to the destination grid. It can be generated using tools like ESMF or
-MOAB.
+grid to the destination grid. It can be generated with ESMF's
+`ESMF_RegridWeightGen` (the default) or with MOAB's `mbtempest`.
 
 ## Methods
 - `build_map`: Build the mapping file using the specified remapping method and
@@ -18,12 +18,18 @@ tool.
 
 ## Attributes
 - `map_filename`: The name of the file where the mapping weights will be saved.
-- `method`: The remapping method to use (e.g., `bilinear`, `conserve`).
+  If it is not set, it is
+  `map_{source mesh name}_to_{destination mesh name}_{tool}{method}.nc`, where
+  `{tool}` is `esmf` or `mbtr` (MOAB) and `{method}` is `bilin`, `aave`
+  (conservative) or `neareststod`, e.g.
+  `map_oQU240_to_0.5x0.5degree_esmfbilin.nc`.
+- `method`: The remapping method to use: `bilinear` (the default), `conserve`
+  or `neareststod` (nearest neighbor).
 - `map_tool`: The tool to use for generating the mapping file (`esmf` or
   `moab`).
 - `esmf_path`: The path to the ESMF installation, if `ESMF_RegridWeightGen` is
   not in your path.
-- `moab_path`: The path to the MOAB installation, if `mptempest` is not in
+- `moab_path`: The path to the MOAB installation, if `mbtempest` is not in
   your path.
 - `ntasks`: The number of MPI tasks to use to build the mapping file.  With
   `ntasks=1`, the mapping tool is run in serial (without `parallel_exec`) and,
@@ -31,18 +37,26 @@ tool.
 - `parallel_exec`: The parallel executable (e.g. `srun` or `mpirun`) to use
   to run the mapping tool.  This may include additional flags, e.g.
   `srun --mpi=pmi2`.
-- `use_tmp`: Whether to use a temporary directory for intermediate files.
+- `use_tmp`: Whether to write the SCRIP files in a temporary directory that
+  is deleted afterward (the default) or in the current directory.
 
 ## Example
 ```python
 from pyremap import Remapper
 
-remapper = Remapper(map_filename="map.nc", method="bilinear")
-remapper.map_tool = "esmf"
-remapper.src_from_lon_lat(lat, lon)
-remapper.dst_from_lon_lat(lat_out, lon_out)
+remapper = Remapper(ntasks=4, method="conserve")
+remapper.src_from_mpas("mesh.nc", mesh_name="oQU240")
+remapper.dst_global_lon_lat(dlon=1.0, dlat=1.0)
 remapper.build_map()
 ```
+This writes `map_oQU240_to_1.0x1.0degree_esmfaave.nc`.
+
+## Using MOAB
+With `map_tool="moab"`, the SCRIP files are converted to MOAB's format with
+`mbconvert` and, if `ntasks` is greater than 1, partitioned with `mbpart`
+before `mbtempest` computes the weights.  MOAB supports the `bilinear` and
+`conserve` methods but not `neareststod`.  MOAB is not a dependency of
+`pyremap`, so it must be installed separately (with TempestRemap support).
 
 ## Launching the mapping tool yourself
 A workflow that runs MPI jobs with its own launcher and flags can call
@@ -57,10 +71,11 @@ import subprocess
 
 from pyremap import Remapper
 
-remapper = Remapper(ntasks=64, map_filename="map.nc", use_tmp=False)
-remapper.map_tool = "moab"
-remapper.src_from_lon_lat(lat, lon)
-remapper.dst_from_lon_lat(lat_out, lon_out)
+remapper = Remapper(
+    ntasks=64, method="conserve", map_tool="moab", use_tmp=False
+)
+remapper.src_from_mpas("mesh.nc", mesh_name="oQU240")
+remapper.dst_global_lon_lat(dlon=0.5, dlat=0.5)
 args = remapper.prepare_map()
 subprocess.check_call(["srun", "-n", "64"] + args)
 ```

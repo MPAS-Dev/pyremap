@@ -99,8 +99,8 @@ class LatLon2DGridDescriptor(MeshDescriptor):
             supplied directly)
 
         ds : xarray.Dataset, optional
-            The path of the file containing the lat-lon grid (if supplied,
-            ``filename`` will be ignored)
+            A data set containing the lat-lon grid (if supplied, ``filename``
+            will be ignored)
 
         lat_var_name : str, optional
             The name of the latitude variable in the grid file

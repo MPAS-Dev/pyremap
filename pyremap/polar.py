@@ -17,7 +17,8 @@ from pyremap.descriptor import ProjectionGridDescriptor
 
 def get_arctic_stereographic_projection():
     """
-    Get a projection for an Arctic stereographic comparison grid
+    Get a projection for an Arctic stereographic comparison grid: polar
+    stereographic on the WGS84 ellipsoid with true scale at 75 N
 
     Returns
     -------
@@ -38,7 +39,13 @@ def get_arctic_stereographic_projection():
 
 def get_antarctic_stereographic_projection():
     """
-    Get a projection for an Antarctic steregraphic grid
+    Get a projection for an Antarctic stereographic grid: polar
+    stereographic on the WGS84 ellipsoid with true scale at 71 S
+
+    Returns
+    -------
+    projection : ``pyproj.Proj`` object
+        The projection
     """
 
     projection = pyproj.Proj(
@@ -59,8 +66,9 @@ def get_polar_descriptor_from_file(filename, projection='antarctic'):
         A file containing x and y coordinates for the grid
 
     projection : {'arctic', 'antarctic', pyproj.Proj}
-        The projection to use.  'arctic' and 'antarctic' are polar
-        stereographic projections with reference latitude at +/- 71 degrees
+        The projection to use.  'arctic' and 'antarctic' are the projections
+        from :py:func:`get_arctic_stereographic_projection` and
+        :py:func:`get_antarctic_stereographic_projection`
 
     Returns
     -------
@@ -89,20 +97,21 @@ def get_polar_descriptor(lx, ly, dx, dy, projection='antarctic'):
 
     Parameters
     ----------
-    lx, ly :  double
+    lx, ly :  float
         Size of the domain in x and y in km
 
-    dx, dy : double
+    dx, dy : float
         Resolution of the grid in km
 
     projection : {'arctic', 'antarctic', pyproj.Proj}
-        The projection to use.  'arctic' and 'antarctic' are polar
-        stereographic projections with reference latitude at +/- 71 degrees
+        The projection to use.  'arctic' and 'antarctic' are the projections
+        from :py:func:`get_arctic_stereographic_projection` and
+        :py:func:`get_antarctic_stereographic_projection`
 
     Returns
     -------
     descriptor : ``ProjectionGridDescriptor`` object
-        A descriptor of the Antarctic grid
+        A descriptor of the polar grid
     """
 
     upper_proj = projection[0].upper() + projection[1:]
@@ -125,6 +134,21 @@ def get_polar_descriptor(lx, ly, dx, dy, projection='antarctic'):
 
 
 def to_polar(points):
+    """
+    Transform points from longitude and latitude to x and y in the Antarctic
+    stereographic projection
+
+    Parameters
+    ----------
+    points : numpy.ndarray
+        An array of shape (n, 2) with longitude and latitude in degrees,
+        which is modified in place
+
+    Returns
+    -------
+    points : numpy.ndarray
+        The same array with x and y in meters
+    """
     projection = get_antarctic_stereographic_projection()
     lat_lon_projection = pyproj.Proj(proj='latlong', datum='WGS84')
 
@@ -136,6 +160,21 @@ def to_polar(points):
 
 
 def from_polar(points):
+    """
+    Transform points from x and y in the Antarctic stereographic projection to
+    longitude and latitude
+
+    Parameters
+    ----------
+    points : numpy.ndarray
+        An array of shape (n, 2) with x and y in meters, which is modified in
+        place
+
+    Returns
+    -------
+    points : numpy.ndarray
+        The same array with longitude and latitude in degrees
+    """
     projection = get_antarctic_stereographic_projection()
     lat_lon_projection = pyproj.Proj(proj='latlong', datum='WGS84')
 
