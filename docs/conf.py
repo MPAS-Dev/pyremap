@@ -54,8 +54,10 @@ master_doc = 'index'
 
 # General information about the project.
 project = 'pyremap'
-copyright = f'This software is open source software available under the BSD-3' \
-            f'license. Copyright (c) {date.today().year}'
+copyright = (
+    f'2025-{date.today().year}, Triad National Security, LLC; Lawrence '
+    f'Livermore National Security, LLC; UT-Battelle, LLC (BSD-3 license)'
+)
 author = 'pyremap developers'
 
 # The version info for the project you're documenting, acts as replacement for
@@ -95,7 +97,6 @@ myst_enable_extensions = [
     'deflist',
     'dollarmath'
 ]
-myst_number_code_blocks = ["typescript"]
 myst_heading_anchors = 2
 myst_footnote_transition = True
 myst_dmath_double_inline = True
@@ -107,8 +108,6 @@ myst_enable_checkboxes = True
 # a list of builtin themes.
 #
 
-# on_rtd is whether we are on readthedocs.org, this line of code grabbed from
-# docs.readthedocs.org
 html_theme = 'sphinx_rtd_theme'
 
 # Theme options are theme-specific and customize the look and feel of a theme
@@ -171,29 +170,23 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-    (master_doc, 'pyemap', u'pyremap Documentation',
-     author, 'Xylar Asay-Davis', 'Python remapping for climate models.',
+    (master_doc, 'pyremap', u'pyremap Documentation',
+     author, 'pyremap', 'Python remapping for climate models.',
      'Miscellaneous'),
 ]
 
-# Example configuration for intersphinx: refer to the Python standard library.
+# Link to the documentation of Python and of pyremap's dependencies
 intersphinx_mapping = {
-    'python': ('https://docs.python.org/', None),
-    'numpy': ('http://docs.scipy.org/doc/numpy/', None),
-    'xarray': ('http://xarray.pydata.org/en/stable/', None)}
-
-github_doc_root = 'https://github.com/rtfd/recommonmark/tree/master/doc/'
+    'python': ('https://docs.python.org/3/', None),
+    'numpy': ('https://numpy.org/doc/stable/', None),
+    'pyproj': ('https://pyproj4.github.io/pyproj/stable/', None),
+    'xarray': ('https://docs.xarray.dev/en/stable/', None),
+}
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ["_static"]
-
-html_sidebars = {
-    "**": [
-        "versions.html",
-    ],
-}
 
 html_context = {
     "current_version": os.getenv("DOCS_VERSION", "main"),
