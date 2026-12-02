@@ -20,6 +20,7 @@
       ~Remapper.dst_from_points
       ~Remapper.dst_from_proj
       ~Remapper.dst_global_lon_lat
+      ~Remapper.finalize_map
       ~Remapper.ncremap
       ~Remapper.prepare_map
       ~Remapper.remap_numpy

@@ -110,6 +110,8 @@ tool.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">prepare_map</span></code>: Write the files the mapping tool needs and return the
 command that builds the mapping file, without running it.  This is for
 workflows that launch the tool themselves (see below).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">finalize_map</span></code>: Finish a mapping file made by the command from
+<code class="docutils literal notranslate"><span class="pre">prepare_map()</span></code>.  <code class="docutils literal notranslate"><span class="pre">build_map()</span></code> calls it itself.</p></li>
 </ul>
 </section>
 <section id="attributes">
@@ -178,8 +180,12 @@ tool reads the files after <code class="docutils literal notranslate"><span clas
 <span class="n">remapper</span><span class="o">.</span><span class="n">dst_global_lon_lat</span><span class="p">(</span><span class="n">dlon</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">dlat</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">args</span> <span class="o">=</span> <span class="n">remapper</span><span class="o">.</span><span class="n">prepare_map</span><span class="p">()</span>
 <span class="n">subprocess</span><span class="o">.</span><span class="n">check_call</span><span class="p">([</span><span class="s2">"srun"</span><span class="p">,</span> <span class="s2">"-n"</span><span class="p">,</span> <span class="s2">"64"</span><span class="p">]</span> <span class="o">+</span> <span class="n">args</span><span class="p">)</span>
+<span class="n">remapper</span><span class="o">.</span><span class="n">finalize_map</span><span class="p">()</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">finalize_map()</span></code> only changes the mapping file when <code class="docutils literal notranslate"><span class="pre">expand_dist</span></code> or
+<code class="docutils literal notranslate"><span class="pre">expand_factor</span></code> is set (see <a class="reference internal" href="smoothing.html"><span class="std std-doc">Smoothing</span></a>), but calling it every
+time means a workflow keeps working if smoothing is added later.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For 1D lat/lon grids, whether a grid is treated as regional or global is

@@ -186,22 +186,25 @@ working directory.</p></li>
 <tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.dst_global_lon_lat.html#pyremap.remapper.Remapper.dst_global_lon_lat" title="pyremap.remapper.Remapper.dst_global_lon_lat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dst_global_lon_lat</span></code></a>(dlon, dlat[, lon_min, ...])</p></td>
 <td><p>Set the destination grid to a global longitude-latitude grid with the given resolution.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.ncremap.html#pyremap.remapper.Remapper.ncremap" title="pyremap.remapper.Remapper.ncremap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ncremap</span></code></a>(in_filename, out_filename[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.finalize_map.html#pyremap.remapper.Remapper.finalize_map" title="pyremap.remapper.Remapper.finalize_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">finalize_map</span></code></a>()</p></td>
+<td><p>Finish a mapping file made by the command from <a class="reference internal" href="pyremap.remapper.Remapper.prepare_map.html#pyremap.remapper.Remapper.prepare_map" title="pyremap.remapper.Remapper.prepare_map"><code class="xref py py-meth docutils literal notranslate"><span class="pre">prepare_map()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.ncremap.html#pyremap.remapper.Remapper.ncremap" title="pyremap.remapper.Remapper.ncremap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ncremap</span></code></a>(in_filename, out_filename[, ...])</p></td>
 <td><p>Remap a file with data on the source grid to the destination grid using the <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> tool from NCO and the mapping file.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.prepare_map.html#pyremap.remapper.Remapper.prepare_map" title="pyremap.remapper.Remapper.prepare_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare_map</span></code></a>([logger])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.prepare_map.html#pyremap.remapper.Remapper.prepare_map" title="pyremap.remapper.Remapper.prepare_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prepare_map</span></code></a>([logger])</p></td>
 <td><p>Write the files the mapping tool reads and return the command that makes the mapping file, without running it.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.remap_numpy.html#pyremap.remapper.Remapper.remap_numpy" title="pyremap.remapper.Remapper.remap_numpy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remap_numpy</span></code></a>(ds[, renormalization_threshold])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.remap_numpy.html#pyremap.remapper.Remapper.remap_numpy" title="pyremap.remapper.Remapper.remap_numpy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">remap_numpy</span></code></a>(ds[, renormalization_threshold])</p></td>
 <td><p>Given a source data set, returns a remapped version of the data set, possibly masked and renormalized.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.src_from_lon_lat.html#pyremap.remapper.Remapper.src_from_lon_lat" title="pyremap.remapper.Remapper.src_from_lon_lat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">src_from_lon_lat</span></code></a>(filename[, mesh_name, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.src_from_lon_lat.html#pyremap.remapper.Remapper.src_from_lon_lat" title="pyremap.remapper.Remapper.src_from_lon_lat"><code class="xref py py-obj docutils literal notranslate"><span class="pre">src_from_lon_lat</span></code></a>(filename[, mesh_name, ...])</p></td>
 <td><p>Set the source grid from a file with a longitude-latitude grid.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.src_from_mpas.html#pyremap.remapper.Remapper.src_from_mpas" title="pyremap.remapper.Remapper.src_from_mpas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">src_from_mpas</span></code></a>(filename, mesh_name[, mesh_type])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.src_from_mpas.html#pyremap.remapper.Remapper.src_from_mpas" title="pyremap.remapper.Remapper.src_from_mpas"><code class="xref py py-obj docutils literal notranslate"><span class="pre">src_from_mpas</span></code></a>(filename, mesh_name[, mesh_type])</p></td>
 <td><p>Set the source grid from an MPAS mesh file</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.src_from_proj.html#pyremap.remapper.Remapper.src_from_proj" title="pyremap.remapper.Remapper.src_from_proj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">src_from_proj</span></code></a>(filename, mesh_name[, x_var, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="pyremap.remapper.Remapper.src_from_proj.html#pyremap.remapper.Remapper.src_from_proj" title="pyremap.remapper.Remapper.src_from_proj"><code class="xref py py-obj docutils literal notranslate"><span class="pre">src_from_proj</span></code></a>(filename, mesh_name[, x_var, ...])</p></td>
 <td><p>Set the source grid from a file with a projection grid.</p></td>
 </tr>
 </tbody>

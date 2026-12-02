@@ -15,6 +15,8 @@ tool.
 - `prepare_map`: Write the files the mapping tool needs and return the
   command that builds the mapping file, without running it.  This is for
   workflows that launch the tool themselves (see below).
+- `finalize_map`: Finish a mapping file made by the command from
+  `prepare_map()`.  `build_map()` calls it itself.
 
 ## Attributes
 - `map_filename`: The name of the file where the mapping weights will be saved.
@@ -78,7 +80,12 @@ remapper.src_from_mpas("mesh.nc", mesh_name="oQU240")
 remapper.dst_global_lon_lat(dlon=0.5, dlat=0.5)
 args = remapper.prepare_map()
 subprocess.check_call(["srun", "-n", "64"] + args)
+remapper.finalize_map()
 ```
+
+`finalize_map()` only changes the mapping file when `expand_dist` or
+`expand_factor` is set (see [Smoothing](smoothing.md)), but calling it every
+time means a workflow keeps working if smoothing is added later.
 
 ```{note}
 For 1D lat/lon grids, whether a grid is treated as regional or global is

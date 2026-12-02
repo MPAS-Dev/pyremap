@@ -76,6 +76,7 @@
              
   <h1>Source code for pyremap.remapper.remapper</h1><div class="highlight"><pre>
 <span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.remapper.build_map</span><span class="w"> </span><span class="kn">import</span> <span class="n">_build_map</span><span class="p">,</span> <span class="n">_prepare_map</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.remapper.finalize_map</span><span class="w"> </span><span class="kn">import</span> <span class="n">_finalize_map</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.remapper.ncremap</span><span class="w"> </span><span class="kn">import</span> <span class="n">_ncremap</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.remapper.remap_numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">_remap_numpy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyremap.remapper.setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">_setup_remapper</span>
@@ -558,6 +559,9 @@
 <span class="sd">        ``use_tmp`` must be False, because the mapping tool reads the files</span>
 <span class="sd">        after this method returns.</span>
 
+<span class="sd">        Call :py:meth:`finalize_map()` once the command has made the mapping</span>
+<span class="sd">        file.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        logger : logging.Logger, optional</span>
@@ -570,6 +574,23 @@
 <span class="sd">            The mapping tool and its command-line arguments</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">_prepare_map</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logger</span><span class="o">=</span><span class="n">logger</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Remapper.finalize_map">
+<a class="viewcode-back" href="../../../developer_guide/generated/pyremap.remapper.Remapper.finalize_map.html#pyremap.remapper.Remapper.finalize_map">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">finalize_map</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Finish a mapping file made by the command from</span>
+<span class="sd">        :py:meth:`prepare_map()`.  :py:meth:`build_map()` calls this itself.</span>
+
+<span class="sd">        With ``expand_dist`` or ``expand_factor``, the mapping tool sees</span>
+<span class="sd">        expanded destination cells, and grids of rank 2 (lat-lon and</span>
+<span class="sd">        projection grids) as unstructured.  This puts the shape, corners</span>
+<span class="sd">        and (for conservative maps) cell areas of the true destination grid</span>
+<span class="sd">        in the mapping file, so only the weights reflect the expansion.</span>
+<span class="sd">        Without expansion, it does nothing.</span>
+<span class="sd">        """</span>
+        <span class="n">_finalize_map</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Remapper.ncremap">

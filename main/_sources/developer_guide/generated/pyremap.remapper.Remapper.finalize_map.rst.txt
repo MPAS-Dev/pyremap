@@ -1,0 +1,6 @@
+﻿pyremap.remapper.Remapper.finalize\_map
+=======================================
+
+.. currentmodule:: pyremap.remapper
+
+.. automethod:: Remapper.finalize_map

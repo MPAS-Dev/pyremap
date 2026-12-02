@@ -91,6 +91,7 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pyproj.enums</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xarray</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">xr</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyproj</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformer</span>
 
 
@@ -411,6 +412,9 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Expand the vertices of cells outward from the center of the cell</span>
 
+<span class="sd">    A grid of rank 2 is written as unstructured (rank 1), since expanded</span>
+<span class="sd">    neighboring cells no longer share corners.</span>
+
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    ds : xarray.Dataset</span>
@@ -482,6 +486,16 @@
     <span class="n">attrs</span> <span class="o">=</span> <span class="n">ds</span><span class="o">.</span><span class="n">grid_corner_lon</span><span class="o">.</span><span class="n">attrs</span>
     <span class="n">ds</span><span class="p">[</span><span class="s1">'grid_corner_lon'</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="s1">'grid_size'</span><span class="p">,</span> <span class="s1">'grid_corners'</span><span class="p">),</span> <span class="n">grid_corner_lon</span><span class="p">)</span>
     <span class="n">ds</span><span class="o">.</span><span class="n">grid_corner_lon</span><span class="o">.</span><span class="n">attrs</span> <span class="o">=</span> <span class="n">attrs</span>
+
+    <span class="k">if</span> <span class="n">ds</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'grid_rank'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="c1"># mapping tools read a grid of rank 2 as logically rectangular, with</span>
+        <span class="c1"># neighboring cells sharing corners, which expanded cells no longer</span>
+        <span class="c1"># do, so describe it as unstructured.  Remapper.finalize_map() puts</span>
+        <span class="c1"># the shape of the grid back in the mapping file.</span>
+        <span class="k">del</span> <span class="n">ds</span><span class="p">[</span><span class="s1">'grid_dims'</span><span class="p">]</span>
+        <span class="n">ds</span><span class="p">[</span><span class="s1">'grid_dims'</span><span class="p">]</span> <span class="o">=</span> <span class="n">xr</span><span class="o">.</span><span class="n">DataArray</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">grid_size</span><span class="p">],</span> <span class="n">dims</span><span class="o">=</span><span class="p">(</span><span class="s1">'grid_rank'</span><span class="p">,)</span>
+        <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s1">'int32'</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">unwrap_corners</span><span class="p">(</span><span class="n">in_field</span><span class="p">):</span>

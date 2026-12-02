@@ -234,10 +234,13 @@ imported directly from <code class="docutils literal notranslate"><span class="p
 <tr class="row-odd"><td><p><a class="reference internal" href="generated/pyremap.remapper.Remapper.prepare_map.html#pyremap.remapper.Remapper.prepare_map" title="pyremap.remapper.Remapper.prepare_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Remapper.prepare_map</span></code></a>([logger])</p></td>
 <td><p>Write the files the mapping tool reads and return the command that makes the mapping file, without running it.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="generated/pyremap.remapper.Remapper.ncremap.html#pyremap.remapper.Remapper.ncremap" title="pyremap.remapper.Remapper.ncremap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Remapper.ncremap</span></code></a>(in_filename, out_filename)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyremap.remapper.Remapper.finalize_map.html#pyremap.remapper.Remapper.finalize_map" title="pyremap.remapper.Remapper.finalize_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Remapper.finalize_map</span></code></a>()</p></td>
+<td><p>Finish a mapping file made by the command from <code class="xref py py-meth docutils literal notranslate"><span class="pre">prepare_map()</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyremap.remapper.Remapper.ncremap.html#pyremap.remapper.Remapper.ncremap" title="pyremap.remapper.Remapper.ncremap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Remapper.ncremap</span></code></a>(in_filename, out_filename)</p></td>
 <td><p>Remap a file with data on the source grid to the destination grid using the <code class="docutils literal notranslate"><span class="pre">ncremap</span></code> tool from NCO and the mapping file.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="generated/pyremap.remapper.Remapper.remap_numpy.html#pyremap.remapper.Remapper.remap_numpy" title="pyremap.remapper.Remapper.remap_numpy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Remapper.remap_numpy</span></code></a>(ds[, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="generated/pyremap.remapper.Remapper.remap_numpy.html#pyremap.remapper.Remapper.remap_numpy" title="pyremap.remapper.Remapper.remap_numpy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Remapper.remap_numpy</span></code></a>(ds[, ...])</p></td>
 <td><p>Given a source data set, returns a remapped version of the data set, possibly masked and renormalized.</p></td>
 </tr>
 </tbody>
