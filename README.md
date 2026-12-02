@@ -6,23 +6,27 @@ Python remapping tools for climate and earth system models.
 
 ## Documentation
 
-[http://mpas-dev.github.io/pyremap/main/](http://mpas-dev.github.io/pyremap/main/)
+[https://mpas-dev.github.io/pyremap/main/](https://mpas-dev.github.io/pyremap/main/)
 
 ## Installation
 
-To use the latest version for developers, get the code from:
-[https://github.com/MPAS-Dev/pyremap](https://github.com/MPAS-Dev/pyremap)
+Released versions are available from conda-forge:
+```bash
+conda install -c conda-forge pyremap
+```
 
-Then, you will need to set up a conda environment and install the package
-in a way that points to the repo (so changes you make are available in the
-conda environment):
+For development, get the code from
+[https://github.com/MPAS-Dev/pyremap](https://github.com/MPAS-Dev/pyremap)
+and install the [pixi](https://pixi.sh) environment:
+```bash
+pixi install
+pixi shell
 ```
-conda config --add channels conda-forge
-conda config --set channel_priority strict
-conda create -y -n pyremap --file dev-spec.txt
-conda activate pyremap
-python -m pip install --no-deps --no-build-isolation -e .
-```
+This installs all dependencies (including ESMF and NCO) for Python 3.14,
+with `pyremap` installed in editable mode, so your changes take effect
+without reinstalling. Use `pixi install -e py311` (or `py312`, `py313`)
+for another Python version. If you prefer conda, `dev-spec.txt` lists the
+same dependencies.
 
 ## Examples
 
