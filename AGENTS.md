@@ -159,6 +159,9 @@ Name the agent, not the vendor: `Claude Code`, `Codex`, and so on.
 
 - The version is set in `pyremap/version.py` and `recipe/recipe.yaml`.
   Change both, in a commit of its own.
+- Between releases, `main` carries the next minor version with a `.dev0`
+  suffix, such as `2.8.0.dev0`. The release pull request drops the suffix,
+  and a pull request after the release starts the next one.
 - Keep dependencies consistent across `pyproject.toml`, `pixi.toml` and
   `recipe/recipe.yaml`. After changing any of them in `pyproject.toml` or
   `pixi.toml`, run `pixi lock` and commit the updated `pixi.lock`.

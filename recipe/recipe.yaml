@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pyremap
-  version: "2.7.0"
+  version: "2.8.0.dev0"
   python_min: "3.11"
 
 package:
