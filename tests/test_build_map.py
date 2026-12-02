@@ -21,6 +21,7 @@ import numpy as np
 import pytest
 
 from pyremap import LatLonGridDescriptor, Remapper
+from pyremap.remapper.build_map import _moab_convert_scrip_file
 from tests import TestCase
 
 
@@ -296,3 +297,18 @@ def test_build_map_use_tmp_cleans_up():
     finally:
         os.chdir(cwd)
         shutil.rmtree(test_dir)
+
+
+def test_moab_outputs_keep_dotted_parent(monkeypatch, tmp_path):
+    """The MOAB converter and partitioner change only the filename suffix."""
+    scrip = tmp_path / 'run.nc_dir' / 'grid.nc'
+    calls = []
+    monkeypatch.setattr(
+        'pyremap.remapper.build_map.check_call',
+        lambda args, **kw: calls.append(args),
+    )
+    remapper = mock.Mock(ntasks=2)
+    output = _moab_convert_scrip_file(remapper, str(scrip), None, None)
+    assert calls[0][-1] == str(scrip.with_suffix('.h5m'))
+    assert calls[1][-2] == str(scrip.with_suffix('.h5m'))
+    assert calls[1][-1] == output == str(scrip.with_suffix('.p2.h5m'))

@@ -1,5 +1,7 @@
 import subprocess
 import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import netCDF4
 import numpy as np
@@ -52,25 +54,24 @@ def write_netcdf(
         else:
             encoding_dict[variable_name] = {'_FillValue': None}
 
-    if format == 'NETCDF3_64BIT_DATA':
-        # NETCDF3_64BIT_DATA needs special treatment because it isn't efficient
-        # in xarray
-        write_format = 'NETCDF4'
-        write_filename = filename.replace('.nc', '_netcdf4.nc')
-    else:
-        write_format = format
-        write_filename = filename
+    if format != 'NETCDF3_64BIT_DATA':
+        ds.to_netcdf(
+            filename, encoding=encoding_dict, format=format, engine=engine
+        )
+        return
 
-    ds.to_netcdf(
-        write_filename,
-        encoding=encoding_dict,
-        format=write_format,
-        engine=engine,
-    )
-
-    if format == 'NETCDF3_64BIT_DATA':
-        # Still need to convert to NETCDF3_64BIT_DATA
-        args = ['ncks', '-O', '-5', write_filename, filename]
+    # Use a temporary NETCDF4 input for ncks and clean it up on both success
+    # and failure. The output directory can contain any filename suffix.
+    output = Path(filename)
+    with TemporaryDirectory(dir=output.parent) as temporary:
+        intermediate = str(Path(temporary) / 'intermediate.nc')
+        ds.to_netcdf(
+            intermediate,
+            encoding=encoding_dict,
+            format='NETCDF4',
+            engine=engine,
+        )
+        args = ['ncks', '-O', '-5', intermediate, str(output)]
         check_call(args, logger=logger)
 
 
