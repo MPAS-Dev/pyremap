@@ -76,6 +76,7 @@ imported directly from `pyremap`.
 
    Remapper.build_map
    Remapper.prepare_map
+   Remapper.finalize_map
 
    Remapper.ncremap
    Remapper.remap_numpy

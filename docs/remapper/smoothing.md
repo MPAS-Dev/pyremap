@@ -26,9 +26,9 @@ These attributes are particularly useful for producing highly controlled smoothi
 
 The `expand_dist` and `expand_factor` attributes must be used in combination with the `conserve` remapping method. This is because they leverage the area-weighted interpolation mechanism inherent to this method.
 
-## Unstructured Destination Meshes
+## Destination Grids
 
-Expanded cells no longer share corners with their neighbors, so with ESMF, smoothing works only when the destination is an unstructured mesh such as an MPAS mesh.  `ESMF_RegridWeightGen` fails for expanded logically rectangular grids such as lat-lon and projection grids.
+Smoothing works for any destination grid: MPAS meshes, lat-lon grids and projection grids.  Expanded cells no longer share corners with their neighbors, so a lat-lon or projection grid is given to the mapping tool as unstructured.  Once the mapping file is made, `finalize_map()` puts the true shape, corners and cell areas of the destination grid back in it, so only the weights reflect the expansion and output from `remap_numpy()` and `ncremap()` is on the destination grid as usual.  `build_map()` calls `finalize_map()` itself; if you run the command from `prepare_map()`, call `finalize_map()` afterwards.
 
 ## Example
 ```python
