@@ -246,6 +246,31 @@ def interp_extrap_corners_2d(in_field):
     return out_field
 
 
+def clip_lat_corners(lat_corner, units):
+    """
+    Clip latitude corners to the poles
+
+    Corners extrapolated from cell centers at the poles (as in many
+    reanalysis grids) would otherwise lie beyond the poles, folding the
+    polar cells over the pole.
+
+    Parameters
+    ----------
+    lat_corner : numpy.ndarray
+        Latitude of grid-cell corners
+
+    units : {'degrees', 'radians'}
+        The units of ``lat_corner``
+
+    Returns
+    -------
+    lat_corner : numpy.ndarray
+        Latitude of grid-cell corners, no further than the poles
+    """
+    pole = 90.0 if units == 'degrees' else 0.5 * np.pi
+    return np.clip(lat_corner, -pole, pole)
+
+
 def expand_scrip(ds, expand_dist, expand_factor):
     """
     Expand the vertices of cells outward from the center of the cell
