@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 
@@ -56,7 +57,9 @@ def write_netcdf(
         # NETCDF3_64BIT_DATA needs special treatment because it isn't efficient
         # in xarray
         write_format = 'NETCDF4'
-        write_filename = filename.replace('.nc', '_netcdf4.nc')
+        # change only the file name, not '.nc' elsewhere in the path
+        root, ext = os.path.splitext(filename)
+        write_filename = f'{root}_netcdf4{ext}'
     else:
         write_format = format
         write_filename = filename
@@ -71,7 +74,10 @@ def write_netcdf(
     if format == 'NETCDF3_64BIT_DATA':
         # Still need to convert to NETCDF3_64BIT_DATA
         args = ['ncks', '-O', '-5', write_filename, filename]
-        check_call(args, logger=logger)
+        try:
+            check_call(args, logger=logger)
+        finally:
+            os.remove(write_filename)
 
 
 def check_call(args, logger=None, log_command=True, **kwargs):

@@ -144,7 +144,9 @@ def _moab_convert_scrip_file(remapper, in_filename, moab_path, logger):
 
     print(f'Convert SCRIP file {in_filename}')
 
-    h5m_filename = in_filename.replace('.nc', '.h5m')
+    # change only the extension, not '.nc' elsewhere in the path
+    root, _ = os.path.splitext(in_filename)
+    h5m_filename = f'{root}.h5m'
 
     if moab_path is None:
         mbconvert = 'mbconvert'
@@ -171,7 +173,7 @@ def _moab_convert_scrip_file(remapper, in_filename, moab_path, logger):
         print('  Done.')
         return h5m_filename
 
-    h5m_part_filename = in_filename.replace('.nc', f'.p{ntasks}.h5m')
+    h5m_part_filename = f'{root}.p{ntasks}.h5m'
 
     # Partition source SCRIP
     args = [
