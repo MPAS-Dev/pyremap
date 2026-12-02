@@ -58,6 +58,11 @@ def _write_files_and_get_args(remapper, tmp_dir, logger):
     _setup_remapper(remapper)
     map_tool = remapper.map_tool
 
+    # weights loaded by remap_numpy() from an earlier mapping file are out
+    # of date once a new one is made
+    remapper._ds_map = None
+    remapper._matrix = None
+
     src_scrip_filename = os.path.join(tmp_dir, remapper.src_scrip_filename)
     dst_scrip_filename = os.path.join(tmp_dir, remapper.dst_scrip_filename)
     scrip_dir = os.path.dirname(src_scrip_filename)
