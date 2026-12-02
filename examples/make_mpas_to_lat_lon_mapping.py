@@ -12,10 +12,10 @@
 
 """
 Creates a mapping file that can be used with ncremap (NCO) to remap MPAS files
-to a latitude/longitude grid.
+to a latitude/longitude grid, then uses it to remap the sea-surface
+temperature from the MPAS mesh file with ncremap and with python remapping.
 
-Usage: Copy this script into the main MPAS-Analysis directory (up one level).
-Modify the grid name, the path to the MPAS grid file and the output grid
+Usage: Modify the mesh name, the path to the MPAS mesh file and the output grid
 resolution.
 """
 
@@ -31,7 +31,7 @@ src_mesh_name = 'oQU240'
 # https://web.lcrc.anl.gov/public/e3sm/inputdata/ocn/mpas-o/oQU240/ocean.QU.240km.151209.nc
 src_mesh_filename = 'ocean.QU.240km.151209.nc'
 
-# Configure the remapper to build the mapping file using 1 MPI tasks and
+# Configure the remapper to build the mapping file using 1 MPI task and
 # bilinear remapping
 remapper = Remapper(ntasks=1, method='bilinear')
 

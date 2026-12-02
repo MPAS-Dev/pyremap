@@ -2,11 +2,10 @@
 
 """
 Creates a mapping file and remaps the variables from an input file on an
-Antarctic grid to another grid with the same extent but a different resolution.
-The mapping file can be used with ncremap (NCO) to remap MPAS files between
-these same gridss.
-
-Usage: Copy this script into the main MPAS-Analysis directory (up one level).
+Antarctic stereographic grid to another grid with the same extent but a
+different resolution.  The input file must have 1D x and y coordinates in
+meters.  The mapping file can also be used with ncremap (NCO) to remap other
+files between these same grids.
 """
 
 import argparse
@@ -31,7 +30,7 @@ parser.add_argument(
     dest='resolution',
     required=True,
     type=float,
-    help='Output resolution',
+    help='Output resolution in km',
 )
 parser.add_argument(
     '-m',

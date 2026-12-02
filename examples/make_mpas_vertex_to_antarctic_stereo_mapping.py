@@ -11,12 +11,13 @@
 # https://raw.githubusercontent.com/MPAS-Dev/pyremap/main/LICENSE
 
 """
-Creates a mapping file that can be used with ncremap (NCO) to remap MPAS files
-to a latitude/longitude grid.
+Creates a mapping file that can be used with ncremap (NCO) to conservatively
+remap fields on the vertices of an MPAS mesh to an Antarctic stereographic
+grid, then uses it to remap the vertex IDs and a random field with ncremap and
+with python remapping.
 
-Usage: Copy this script into the main MPAS-Analysis directory (up one level).
-Modify the grid name, the path to the MPAS grid file and the output grid
-resolution.
+Usage: Modify the mesh name, the path to the MPAS mesh file and the size and
+resolution of the output grid.
 """
 
 import numpy as np
@@ -50,7 +51,7 @@ dst_grid_name = remapper.dst_descriptor.mesh_name
 # build the mapping file
 remapper.build_map()
 
-# select the SST at the initial time as an example data set
+# use the vertex IDs and a random field on vertices as example data sets
 src_filename = f'vertex_id_{src_mesh_name}.nc'
 ds = xr.open_dataset(src_mesh_filename)
 ds_out = xr.Dataset()
