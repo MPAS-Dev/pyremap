@@ -1,0 +1,6 @@
+﻿pyremap.remapper.Remapper.dst\_global\_lon\_lat
+===============================================
+
+.. currentmodule:: pyremap.remapper
+
+.. automethod:: Remapper.dst_global_lon_lat
