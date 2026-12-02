@@ -102,8 +102,24 @@
 <h1>pyremap.descriptor.interp_extrap_corners_2d<a class="headerlink" href="#pyremap-descriptor-interp-extrap-corners-2d" title="Link to this heading"></a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="pyremap.descriptor.interp_extrap_corners_2d">
-<span class="sig-prename descclassname"><span class="pre">pyremap.descriptor.</span></span><span class="sig-name descname"><span class="pre">interp_extrap_corners_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_field</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/pyremap/descriptor/utility.html#interp_extrap_corners_2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyremap.descriptor.interp_extrap_corners_2d" title="Link to this definition"></a></dt>
-<dd><p>Interpolate/extrapolate a 1D field from grid centers to grid corners</p>
+<span class="sig-prename descclassname"><span class="pre">pyremap.descriptor.</span></span><span class="sig-name descname"><span class="pre">interp_extrap_corners_2d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">in_field</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">period</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/pyremap/descriptor/utility.html#interp_extrap_corners_2d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pyremap.descriptor.interp_extrap_corners_2d" title="Link to this definition"></a></dt>
+<dd><p>Interpolate/extrapolate a 2D field from grid centers to grid corners</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>in_field</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>numpy.ndarray</em></a>) – A 2D field at grid-cell centers</p></li>
+<li><p><strong>period</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – The period of a periodic field such as longitude (360 degrees or
+2 pi radians).  If given, neighboring values are interpolated the
+short way around, so a field that jumps by a period between
+neighbors (e.g. from 179 to -179 degrees longitude) is interpolated
+across the jump rather than through the rest of the circle.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>out_field</strong> (<em>numpy.ndarray</em>) – The field at grid-cell corners, with one more element than
+<code class="docutils literal notranslate"><span class="pre">in_field</span></code> along each dimension</p>
+</dd>
+</dl>
 </dd></dl>
 
 </section>

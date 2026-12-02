@@ -179,7 +179,11 @@
             <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">return</span> <span class="n">interp_extrap_corners_2d</span><span class="p">(</span><span class="n">lat</span><span class="p">),</span> <span class="n">interp_extrap_corners_2d</span><span class="p">(</span><span class="n">lon</span><span class="p">)</span></div>
+    <span class="n">lon_period</span> <span class="o">=</span> <span class="n">_get_lon_period</span><span class="p">(</span><span class="n">ds</span><span class="p">[</span><span class="n">lon_var_name</span><span class="p">])</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="n">interp_extrap_corners_2d</span><span class="p">(</span><span class="n">lat</span><span class="p">),</span>
+        <span class="n">interp_extrap_corners_2d</span><span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="n">lon_period</span><span class="p">),</span>
+    <span class="p">)</span></div>
 
 
 
@@ -300,6 +304,22 @@
     <span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_get_lon_period</span><span class="p">(</span><span class="n">lon</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The period of a longitude variable: 2 pi in radians, else 360"""</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="n">lon</span><span class="o">.</span><span class="n">attrs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'units'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="k">if</span> <span class="s1">'rad'</span> <span class="ow">in</span> <span class="n">units</span> <span class="k">else</span> <span class="mf">360.0</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_nearest_periodic</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">ref</span><span class="p">,</span> <span class="n">period</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Shift ``field`` by whole periods to be within half a period of ``ref``,</span>
+<span class="sd">    or return it unchanged if ``period`` is ``None``</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">period</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">field</span>
+    <span class="k">return</span> <span class="n">field</span> <span class="o">-</span> <span class="n">period</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">((</span><span class="n">field</span> <span class="o">-</span> <span class="n">ref</span><span class="p">)</span> <span class="o">/</span> <span class="n">period</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="interp_extrap_corner">
 <a class="viewcode-back" href="../../../developer_guide/generated/pyremap.descriptor.interp_extrap_corner.html#pyremap.descriptor.interp_extrap_corner">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">interp_extrap_corner</span><span class="p">(</span><span class="n">in_field</span><span class="p">):</span>
@@ -316,20 +336,47 @@
 
 <div class="viewcode-block" id="interp_extrap_corners_2d">
 <a class="viewcode-back" href="../../../developer_guide/generated/pyremap.descriptor.interp_extrap_corners_2d.html#pyremap.descriptor.interp_extrap_corners_2d">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">interp_extrap_corners_2d</span><span class="p">(</span><span class="n">in_field</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Interpolate/extrapolate a 1D field from grid centers to grid corners"""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">interp_extrap_corners_2d</span><span class="p">(</span><span class="n">in_field</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Interpolate/extrapolate a 2D field from grid centers to grid corners</span>
 
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    in_field : numpy.ndarray</span>
+<span class="sd">        A 2D field at grid-cell centers</span>
+
+<span class="sd">    period : float, optional</span>
+<span class="sd">        The period of a periodic field such as longitude (360 degrees or</span>
+<span class="sd">        2 pi radians).  If given, neighboring values are interpolated the</span>
+<span class="sd">        short way around, so a field that jumps by a period between</span>
+<span class="sd">        neighbors (e.g. from 179 to -179 degrees longitude) is interpolated</span>
+<span class="sd">        across the jump rather than through the rest of the circle.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    out_field : numpy.ndarray</span>
+<span class="sd">        The field at grid-cell corners, with one more element than</span>
+<span class="sd">        ``in_field`` along each dimension</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># shift values on the right by a period, if needed, to be within half a</span>
+    <span class="c1"># period of their neighbors on the left</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">in_field</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="n">_nearest_periodic</span><span class="p">(</span><span class="n">in_field</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:],</span> <span class="n">left</span><span class="p">,</span> <span class="n">period</span><span class="p">)</span>
     <span class="n">temp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">in_field</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">in_field</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
-    <span class="n">temp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">in_field</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">in_field</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:])</span>
+    <span class="n">temp</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">right</span><span class="p">)</span>
     <span class="c1"># extrapolate the ends</span>
-    <span class="n">temp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">in_field</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">in_field</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span>
-    <span class="n">temp</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">in_field</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">in_field</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">temp</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">left</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">right</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+    <span class="n">temp</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">right</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">left</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 
+    <span class="c1"># likewise for values above their neighbors below</span>
+    <span class="n">lower</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">upper</span> <span class="o">=</span> <span class="n">_nearest_periodic</span><span class="p">(</span><span class="n">temp</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:],</span> <span class="n">lower</span><span class="p">,</span> <span class="n">period</span><span class="p">)</span>
     <span class="n">out_field</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">in_field</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">in_field</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
-    <span class="n">out_field</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">temp</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">+</span> <span class="n">temp</span><span class="p">[</span><span class="mi">1</span><span class="p">:,</span> <span class="p">:])</span>
+    <span class="n">out_field</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">lower</span> <span class="o">+</span> <span class="n">upper</span><span class="p">)</span>
     <span class="c1"># extrapolate the ends</span>
-    <span class="n">out_field</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">temp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">temp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
-    <span class="n">out_field</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">temp</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">temp</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">out_field</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">lower</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">upper</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="n">out_field</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="mf">1.5</span> <span class="o">*</span> <span class="n">upper</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span> <span class="o">-</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">lower</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">:]</span>
 
     <span class="k">return</span> <span class="n">out_field</span></div>
 
