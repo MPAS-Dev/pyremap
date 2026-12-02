@@ -58,6 +58,9 @@ These instructions apply to the whole repository unless a deeper
   with its neighbours and add it to a toctree.
 - List new or changed public functions, classes and methods in
   `docs/developer_guide/api.md`, and remove ones that are gone.
+- Build the docs from `docs/` with
+  `pixi run make versioned-html DOCS_VERSION=test SPHINXOPTS="-W --keep-going"`
+  and fix every warning; CI fails on them.
 
 ## Commit messages
 
@@ -157,7 +160,8 @@ Name the agent, not the vendor: `Claude Code`, `Codex`, and so on.
 - The version is set in `pyremap/version.py` and `recipe/recipe.yaml`.
   Change both, in a commit of its own.
 - Keep dependencies consistent across `pyproject.toml`, `pixi.toml` and
-  `recipe/recipe.yaml`, and commit the `pixi.lock` that pixi updates.
+  `recipe/recipe.yaml`. After changing any of them in `pyproject.toml` or
+  `pixi.toml`, run `pixi lock` and commit the updated `pixi.lock`.
 - `recipe/recipe.yaml` mirrors the recipe in conda-forge's
   `pyremap-feedstock`. A change to one needs the same change in the other.
 - `docs/developer_guide/releasing.md` covers tagging and the feedstock
