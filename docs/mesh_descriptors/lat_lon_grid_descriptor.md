@@ -45,6 +45,9 @@ between them, corners are instead interpolated between cell centers and
 extrapolated at the ends of the grid, and a warning is raised in all but the
 first of these cases.
 
+Latitude corners never go past the poles, so on a grid with cell centers at
+the poles, as in many reanalysis data sets, the polar cells end at the pole.
+
 ## Example
 ```python
 import numpy as np

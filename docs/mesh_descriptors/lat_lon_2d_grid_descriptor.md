@@ -38,6 +38,8 @@ vertices, since the grid is described by 2D arrays of corners.  Otherwise,
 corners are interpolated and extrapolated from cell centers and a warning is
 raised.
 
+As for 1D grids, latitude corners never go past the poles.
+
 ## Example
 ```python
 from pyremap import LatLon2DGridDescriptor
