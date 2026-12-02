@@ -45,14 +45,16 @@ def _remap_numpy(remapper, ds, renormalization_threshold):
             if _check_drop(remapper, ds[var]):
                 drop.append(var)
         ds_remap = ds.drop_vars(drop)
-        ds_remap = ds_remap.map(
-            _remap_data_array,
-            keep_attrs=True,
-            args=(
-                remapper,
-                renormalization_threshold,
-            ),
-        )
+        # build the Dataset from the remapped variables, rather than with
+        # Dataset.map(), which would copy the attributes of the source
+        # coordinates onto destination coordinates with the same names
+        variables = {
+            var: _remap_data_array(
+                ds_remap[var], remapper, renormalization_threshold
+            )
+            for var in ds_remap.data_vars
+        }
+        ds_remap = xr.Dataset(variables, attrs=dict(ds.attrs))
     else:
         raise TypeError('ds not an xarray Dataset or DataArray.')
 
@@ -199,6 +201,7 @@ def _remap_data_array(da, remapper, renormalization_threshold):
             coord_dict[coord] = {
                 'dims': da.coords[coord].dims,
                 'data': da.coords[coord].values,
+                'attrs': dict(da.coords[coord].attrs),
             }
 
     # add destination coords
