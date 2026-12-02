@@ -37,15 +37,15 @@ docs = [
     "sphinx >=7.0.0",
     "sphinx_rtd_theme",
     "myst-parser",
-    "sphinx-multiversion",
 ]
 
 dev = [
     # linting and testing
-    "pip",
     "flynt",
     "mypy",
+    "pip",
     "pre-commit",
+    "pytest",
     "ruff",
 ]
 
