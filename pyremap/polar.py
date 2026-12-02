@@ -114,9 +114,12 @@ def get_polar_descriptor(lx, ly, dx, dy, projection='antarctic'):
         A descriptor of the polar grid
     """
 
-    upper_proj = projection[0].upper() + projection[1:]
-
-    mesh_name = f'{lx}x{ly}km_{dx}km_{upper_proj}_stereo'
+    if isinstance(projection, str):
+        upper_proj = projection[0].upper() + projection[1:]
+        mesh_name = f'{lx}x{ly}km_{dx}km_{upper_proj}_stereo'
+    else:
+        # a custom projection, so there is no name to include
+        mesh_name = f'{lx}x{ly}km_{dx}km_stereo'
 
     x_max = 0.5 * lx * 1e3
     nx = int(lx / dx) + 1
