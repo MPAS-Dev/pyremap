@@ -17,6 +17,7 @@ import xarray as xr
 from pyremap.descriptor.mesh_descriptor import MeshDescriptor
 from pyremap.descriptor.utility import (
     add_history,
+    clip_lat_corners,
     expand_scrip,
     get_corners_2d,
     round_res,
@@ -133,9 +134,10 @@ class LatLon2DGridDescriptor(MeshDescriptor):
             descriptor.units = 'radians'
 
         # use CF bounds if available, otherwise interp/extrap corners
-        descriptor.lat_corner, descriptor.lon_corner = get_corners_2d(
+        lat_corner, descriptor.lon_corner = get_corners_2d(
             ds, lat_var_name, lon_var_name
         )
+        descriptor.lat_corner = clip_lat_corners(lat_corner, descriptor.units)
 
         descriptor._set_coords(
             lat_var_name,

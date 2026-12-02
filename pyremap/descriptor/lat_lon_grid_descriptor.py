@@ -17,6 +17,7 @@ import xarray as xr
 from pyremap.descriptor.mesh_descriptor import MeshDescriptor
 from pyremap.descriptor.utility import (
     add_history,
+    clip_lat_corners,
     expand_scrip,
     get_corners_1d,
     round_res,
@@ -167,7 +168,9 @@ class LatLonGridDescriptor(MeshDescriptor):
 
         # use CF bounds if available, otherwise interp/extrap corners
         descriptor.lon_corner = get_corners_1d(ds, lon_var_name)
-        descriptor.lat_corner = get_corners_1d(ds, lat_var_name)
+        descriptor.lat_corner = clip_lat_corners(
+            get_corners_1d(ds, lat_var_name), descriptor.units
+        )
 
         descriptor._set_coords(
             lat_var_name,
