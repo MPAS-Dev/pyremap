@@ -41,7 +41,7 @@ jobs:
 
       - if: ${{ steps.skip_check.outputs.should_skip != 'true' }}
         name: Set up Pixi
-        uses: prefix-dev/setup-pixi@v0.11.3
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: ${{ env.PIXI_VERSION }}
           environments: default
@@ -81,7 +81,7 @@ jobs:
 
       - if: ${{ steps.skip_check.outputs.should_skip != 'true' }}
         name: Set up Pixi
-        uses: prefix-dev/setup-pixi@v0.11.3
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: ${{ env.PIXI_VERSION }}
           environments: package
@@ -129,7 +129,7 @@ jobs:
 
       - if: ${{ steps.skip_check.outputs.should_skip != 'true' }}
         name: Set up Pixi
-        uses: prefix-dev/setup-pixi@v0.11.3
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: ${{ env.PIXI_VERSION }}
           environments: ${{ matrix.environment }}
@@ -163,7 +163,7 @@ jobs:
 
       - if: ${{ steps.skip_check.outputs.should_skip != 'true' }}
         name: Set up Pixi
-        uses: prefix-dev/setup-pixi@v0.11.3
+        uses: prefix-dev/setup-pixi@v0.11.4
         with:
           pixi-version: ${{ env.PIXI_VERSION }}
           environments: default
